@@ -1,6 +1,6 @@
 # R11c: Timing the sessions, and many users on one row
 
-The script is [timing.py](timing.py) and its output is [timing.out](timing.out). The environment is the same as in [anomaly.md](anomaly.md#environment).
+The script is [scripts/concurrency_timing.py](../../scripts/concurrency_timing.py) and its output is [timing.out](timing.out). The environment is the same as in [anomaly.md](anomaly.md#environment).
 
 ## Method
 

@@ -1,7 +1,7 @@
 """R11c: time the R11a/R11b sessions, then run many clients on one row.
 
 Run from the repository root, with the production database loaded and Docker up:
-    backend/.venv/bin/python sql/concurrency/timing.py > sql/concurrency/timing.out
+    backend/.venv/bin/python scripts/concurrency_timing.py > docs/concurrency/timing.out
 
 Part 1 replays the R11a interleaving (A reads, B reads, A writes, B writes) on the SincereMen
 row of user 15, with two connections driven by two threads, in three scenarios:
