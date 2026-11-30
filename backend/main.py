@@ -135,6 +135,9 @@ class NewEntry(BaseModel):
 class EntryUpdate(BaseModel):
     status: Status
     hours_played: float = Field(ge=0, le=999999.9)
+    # R11: the values the page loaded. The save only applies if the row still has them.
+    expected_status: Status
+    expected_hours_played: float = Field(ge=0, le=999999.9)
 
 
 @app.post("/api/users/{user_id}/library")
@@ -150,15 +153,26 @@ def add_library_entry(user_id: int, e: NewEntry):
         raise HTTPException(404, "Unknown user or game")
 
 
+# R11: optimistic check. The save only applies if the row still has the values the page
+# loaded, so a save from a stale page cannot overwrite a change made on another device.
+# The check and the write are one UPDATE, which runs under the row's exclusive lock.
 @app.put("/api/users/{user_id}/library/{game_id}")
 def update_library_entry(user_id: int, game_id: int, e: EntryUpdate):
     with connect() as conn, conn.cursor() as cur:
         cur.execute("""
             UPDATE library_entry
             SET status = %s, hours_played = %s
-            WHERE user_id = %s AND game_id = %s""", (e.status, e.hours_played, user_id, game_id))
+            WHERE user_id = %s AND game_id = %s
+              AND status = %s AND hours_played = %s""",
+            (e.status, e.hours_played, user_id, game_id, e.expected_status, e.expected_hours_played))
         if cur.rowcount == 0:
-            raise HTTPException(404, "Game is not in this library")
+            # Nothing matched: either the game is not in the library, or the row changed.
+            cur.execute("SELECT 1 FROM library_entry WHERE user_id = %s AND game_id = %s",
+                        (user_id, game_id))
+            if cur.fetchone() is None:
+                raise HTTPException(404, "Game is not in this library")
+            raise HTTPException(409, "This entry was changed on another device. "
+                                     "Reload to see the latest values.")
 
 # Feature 4: View the top rated games of a specific genre
 @app.get("/api/genre/{genre_id}/top")
