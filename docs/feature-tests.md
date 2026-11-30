@@ -1,6 +1,6 @@
 # Feature tests on the production database
 
-Features 1-4 were run in the app against the production database (`sql/load_production.sql`, 117,660 games, 25,000 users) on 2026-11-16, and Feature 5 on 2026-11-23. Screenshots are in `docs/screenshots/`. Feature 2 compares release dates with `CURDATE()`, so its rows change with the date the app is run.
+All five features were run in the app against the production database (`sql/load_production.sql`, 117,660 games, 25,000 users) on 2026-11-30. Screenshots are in `docs/screenshots/`. Feature 2 compares release dates with `CURDATE()`, so its rows change with the date the app is run.
 
 To repeat these tests, load the production database, start the backend and frontend (see the README), and open `http://localhost:5173`.
 
@@ -8,8 +8,8 @@ To repeat these tests, load the production database, start the backend and front
 
 Steps:
 
-1. Open the page. The search lists the first 100 releases of all games, sorted by title, with Previous disabled and Next enabled.
-2. Type `zelda` in the title box, choose `Nintendo Switch` as the platform, leave the genre as "any genre", and press Search.
+1. Open the page. Discover lists the first 100 releases of all games, sorted by title, with Previous disabled and Next enabled.
+2. Type `zelda` in the title box, choose `Nintendo Switch` as the platform, leave the genre as "Any genre", and press Search.
 
 Expected: "Releases 1–10" and 10 Switch releases whose titles contain "Zelda", sorted by title, from "Cadence of Hyrule: Crypt of the NecroDancer Featuring the Legend of Zelda" to "The Legend of Zelda: Tears of the Kingdom - Collector's Edition". Previous and Next are both disabled.
 
@@ -19,16 +19,16 @@ Expected: "Releases 1–10" and 10 Switch releases whose titles contain "Zelda",
 
 Steps:
 
-1. Open the page. With no user chosen, the Upcoming section shows "On all platforms" and the first 100 upcoming releases, earliest first. Undated releases (TBA) come after every dated one.
+1. Open Upcoming in the side nav. With no user chosen in "Viewing as", it shows "On all platforms" and the first 100 upcoming releases, earliest first. Undated releases (TBA) come after every dated one.
 2. Press Next, then Previous.
-3. Type `couchcoop` in the user box and choose `couchcoop`.
+3. In "Viewing as", type `couchcoop` and choose `couchcoop`.
 
 Expected:
 
-- Step 1: releases start at the day after today (2026-11-17 on the test date).
+- Step 1: releases start at the day after today (2026-12-01 on the test date).
 - Step 2: Next shows "Releases 101–200", and Previous goes back to "Releases 1–100".
-- Step 3: the heading changes to "On couchcoop's platforms, not in their library", the page resets to "Releases 1–100", and only couchcoop's 3 platforms appear (Nintendo Switch, PlayStation 4, Xbox One).
-- Clearing the user box goes back to all platforms.
+- Step 3: the "For you" tab opens with "On couchcoop's platforms, not in their library", the page resets to "Releases 1–100", and only couchcoop's 3 platforms appear (Nintendo Switch, PlayStation 4, Xbox One).
+- The "All platforms" tab, or clearing "Viewing as", goes back to all platforms.
 
 ![Feature 2, all platforms, page 2](screenshots/feature2-upcoming-all.png)
 
@@ -38,16 +38,16 @@ Expected:
 
 Steps:
 
-1. In the Library section, type `cozygamer` and choose `cozygamer`. Their 14 library entries load, newest first.
-2. In the game box, type `Hades II` and choose "Hades II (2024)". Set the status to `playing`, enter `12.5` hours, and press "Add to library".
-3. In the new Hades II row, change the status to `completed` and the hours to `40`, then press Save.
-4. Choose "Hades II (2024)" in the game box again and press "Add to library".
+1. In "Viewing as", type `cozygamer` and choose `cozygamer`, then open Library in the side nav. Their 14 library entries load, newest first.
+2. In the "Add a game" box, type `Hades II` and choose "Hades II (2024)". The game panel opens. Set the status to `playing`, enter `12.5` hours, and press "Add to library".
+3. Close the panel. In the new Hades II row, change the status to `completed` and the hours to `40`. Each change saves when it is made.
+4. Choose "Hades II (2024)" in the "Add a game" box again.
 
 Expected:
 
-- Step 2: Hades II appears at the top of the library with `playing` and 12.5 hours. The library has 15 entries.
+- Step 2: the panel changes to "In cozygamer's library" with an Update button. Hades II appears at the top of the library with `playing` and 12.5 hours. The library has 15 entries.
 - Step 3: the row shows `completed` and 40 after reloading. The database row is `(7, 228525, 'completed', 40.0)`.
-- Step 4: the message "Game is already in this library" appears and nothing is added.
+- Step 4: the panel shows "In cozygamer's library" with `completed` and 40, and offers Update instead of "Add to library", so the UI cannot add the game twice. The backend still rejects a duplicate: `POST /api/users/7/library` with game 228525 returns "Game is already in this library".
 
 After the test, the entry was removed so the production data matches `data/production/`:
 
@@ -57,13 +57,13 @@ DELETE FROM library_entry WHERE user_id = 7 AND game_id = 228525;
 
 ![Feature 3, game picker](screenshots/feature3-library-picker.png)
 
-![Feature 3, after the update and the duplicate add](screenshots/feature3-library-duplicate.png)
+![Feature 3, after the update, with the game panel open again](screenshots/feature3-library-update.png)
 
 ## Feature 4: Top-rated games in a genre
 
 Steps:
 
-1. In the "Top rated by genre" section, choose `Shooter`.
+1. Open Top rated in the side nav and choose `Shooter`.
 
 Expected: 10 games, ranked by average rating, then number of ratings, then title. All 10 average 10.00. The first three ("The Last Stand: Aftermath", "Valfaris", "Wolfenstein II: The New Colossus") have 3 ratings each, and the other seven have 2.
 
@@ -75,16 +75,16 @@ Before the test, luckyranger5002's (user 5735) review of Soma was `(5735, 9727, 
 
 Steps:
 
-1. In the Reviews section, type `Soma` in the game box and choose "Soma (2015)".
-2. Type `pixelpanda` in the user box and choose `pixelpanda`. Leave the score and text empty and press Save.
-3. Enter `8` as the score and `Great atmosphere.` as the text, then press Save.
-4. Type `luckyranger5002` in the user box and choose `luckyranger5002`. Change the score to `6` and the text to `Finished it on a second try.`, then press "Update review".
+1. With no user in "Viewing as", search Discover for `Soma` and click the Soma (PC, 2015-09-21) row. The game panel opens with Soma's reviews.
+2. Close the panel, choose `pixelpanda` in "Viewing as", search for `Soma` again and open it. Leave the score and text empty and press "Post review".
+3. Enter `8` as the score and `Great atmosphere.` as the text, then press "Post review".
+4. Close the panel, choose `luckyranger5002` in "Viewing as", and open Soma again. Change the score to `6` and the text to `Finished it on a second try.`, then press "Update review".
 
 Expected:
 
-- Step 1: Soma's 13 reviews, newest first, from luckyranger5002 (9, "Gave up halfway.", 2026-08-03) to quietgamer613 (no score, "The story carried it.", 2024-02-09). A review with no score shows `-` in the Score column.
-- Step 2: the form is empty and its button says Save, because pixelpanda has no review of Soma. Saving shows "A review needs a score, text, or both" and nothing is added.
-- Step 3: pixelpanda's review appears at the top with today's date, the list has 14 reviews, and the button changes to "Update review".
+- Step 1: Soma's 13 reviews, newest first, from luckyranger5002 (9, "Gave up halfway.", 2026-08-03) to quietgamer613 (no score, "The story carried it.", 2024-02-09). A review with no score shows no score badge.
+- Step 2: the form is titled "Write a review" and its button says "Post review", because pixelpanda has no review of Soma. Saving shows "A review needs a score, text, or both" and nothing is added.
+- Step 3: pixelpanda's review appears at the top with today's date, the list has 14 reviews, and the form changes to "Your review" with an "Update review" button.
 - Step 4: the form starts with luckyranger5002's saved review (9, "Gave up halfway."). After saving, their row shows 6 and the new text with today's date and moves to the top. The list still has 14 reviews, so the edit replaced the review instead of adding a second one.
 - Choosing a game with no reviews, such as "Zzzz-Zzzz-Zzzz (2017)", shows "No reviews yet".
 

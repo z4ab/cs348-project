@@ -28,7 +28,7 @@ If another device changed the row after this device loaded it, the conditions do
 In the application:
 
 - `backend/main.py`: the body of `PUT /api/users/{user_id}/library/{game_id}` also carries `expected_status` and `expected_hours_played`, the values the page loaded. The endpoint runs the `UPDATE` above. If it matches 0 rows, the endpoint checks whether the entry exists: if not, it returns 404 ("Game is not in this library"); if it does, it returns **409 Conflict** ("This entry was changed on another device. Reload to see the latest values.").
-- `frontend/src/App.jsx`: the library page sends the loaded status and hours with each save. On a 409 it shows the message and reloads the library, so the user sees the current values and can save again.
+- `frontend/src/App.jsx`: the library page and the game panel send the loaded status and hours with each save. On a 409 the library page shows the message and reloads, so the user sees the current values and can save again.
 - The schema is unchanged.
 
 ## Why we expected it to work
@@ -62,12 +62,12 @@ We repeated the test in the app itself, with two browser windows open on the sam
 
 | Step | Window | Action | Result |
 |---|---|---|---|
-| 1 | 1 | Save 16.4 (loaded 14.4) | 200 |
-| 2 | 2 | Save 17.4 (still showing 14.4) | **409**, message shown, row reloads to 16.4 |
-| 3 | 2 | Save 19.4 (now showing 16.4) | 200, row is `playing`, 19.4 |
-| 4 | 2 | Change status to `completed` and save | 200 |
-| 5 | 1 | Save 20 hours (still showing `playing`, 16.4) | **409**, message shown, row reloads to `completed`, 19.4 |
-| 6 | 1 | Save without changing anything | 200 |
+| 1 | 1 | Set hours to 16.4 (loaded 14.4) | 200 |
+| 2 | 2 | Set hours to 17.4 (still showing 14.4) | **409**, message shown, row reloads to 16.4 |
+| 3 | 2 | Set hours to 19.4 (now showing 16.4) | 200, row is `playing`, 19.4 |
+| 4 | 2 | Change status to `completed` | 200 |
+| 5 | 1 | Set hours to 20 (still showing `playing`, 16.4) | **409**, message shown, row reloads to `completed`, 19.4 |
+| 6 | 1 | Set hours to 20 again (now showing `completed`, 19.4) | 200, row is `completed`, 20 |
 
 Window 2 after step 2: the stale save was rejected and the row shows the value Window 1 saved.
 
