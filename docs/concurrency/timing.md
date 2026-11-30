@@ -23,7 +23,7 @@ What we observed:
 
 - **Scenario 1:** both sessions take about 5 ms, almost all of it the write and its commit. Neither waits. Every run loses A's 2 hours.
 - **Scenario 2:** B's `UPDATE` blocks for 205 ms, the 200 ms that A holds its row lock plus A's commit. B then writes anyway and every run still loses A's 2 hours. The wait makes the sessions slower without making them correct.
-- **Scenario 3:** B never waits. Its first `UPDATE` matches 0 rows and returns in 0.5 ms, since it writes nothing. B then re-reads and saves again. The retry costs B about 1 ms more than scenario 1, and every run ends at 19.4.
+- **Scenario 3:** B never waits. Its first `UPDATE` matches 0 rows and returns in 0.5 ms, since it writes nothing. B then re-reads and saves again. The retry costs B about 1 ms more than scenario 1, and every run ends at 19.4. The check does not avoid locks: B's conditional `UPDATE` still takes the row's exclusive lock. B never waits only because A's save is autocommitted, so A's lock is released as soon as it writes. If A held a transaction open as in scenario 2, B's conditional `UPDATE` would block just as long and only then match 0 rows. So the wait in scenario 2 comes from holding a transaction open, not from the missing check.
 
 ## Many users on one row
 
