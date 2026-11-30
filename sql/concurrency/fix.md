@@ -87,16 +87,7 @@ r_A(x) w_A(x) r_B′(x) w_B′(x)
 
 with one edge, A → B′, and no cycle. It is equivalent to the serial order A then B′, which gives 19.4.
 
-This is optimistic concurrency control (lecture 18, slide 32): sessions are not stopped from reading, a conflict is detected when writing, and the session that loses the conflict aborts and retries. The pessimistic alternative, two-phase locking, would lock the row before the read (`SELECT ... FOR UPDATE`, or the `SERIALIZABLE` isolation level). That gives the right answer in two `mysql` sessions, but it cannot protect the application: the lock would have to be held from the page load to the save, across two HTTP requests.
-
-## Alternatives considered
-
-| Fix | Why we did not choose it |
-|---|---|
-| `SELECT ... FOR UPDATE` in one transaction | Locks only last for one request. The application's read and write are in different requests, so the lock would not cover the read that matters. |
-| `SET TRANSACTION ISOLATION LEVEL SERIALIZABLE` | Same problem as above. In two `mysql` sessions both reads take shared locks, both writes then wait on each other, and MySQL rolls one back as a deadlock, which the application would also need to retry. |
-| Atomic increment, `SET hours_played = hours_played + ?` | Correct for hours, but the page would have to send "hours added" instead of the total, and it does not protect `status`. |
-| A `version` column checked on every save | Also correct, and it catches a value that changes and then changes back. It needs a schema change. Checking the loaded `status` and `hours_played` needs no schema change and covers every field the save writes. |
+This is optimistic concurrency control (lecture 18, slide 32): sessions are not stopped from reading, a conflict is detected when writing, and the session that loses the conflict aborts and retries.
 
 ## Cleanup
 
