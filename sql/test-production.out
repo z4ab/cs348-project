@@ -146,221 +146,221 @@
 +-------------------------------------------------------------------+
 | Feature 2a: upcoming releases on any platform, undated (TBA) last |
 +-------------------------------------------------------------------+
-+---------+------------------------------------------------------------------------------------------------+------------------------+--------------+
-| game_id | title                                                                                          | platform               | release_date |
-+---------+------------------------------------------------------------------------------------------------+------------------------+--------------+
-|  425791 | Angel Investor Simulator                                                                       | PC (Microsoft Windows) | 2026-11-17   |
-|  425580 | Arcade Warlord                                                                                 | PC (Microsoft Windows) | 2026-11-17   |
-|  365278 | Australia Did It: End-of-the-World Railway Defense Business                                    | PC (Microsoft Windows) | 2026-11-17   |
-|  412590 | Ball Picker: Clean Up the Golf Yard                                                            | Linux                  | 2026-11-17   |
-|  412590 | Ball Picker: Clean Up the Golf Yard                                                            | Mac                    | 2026-11-17   |
-|  412590 | Ball Picker: Clean Up the Golf Yard                                                            | PC (Microsoft Windows) | 2026-11-17   |
-|  423763 | Dravora                                                                                        | PC (Microsoft Windows) | 2026-11-17   |
-|  318167 | Duck Side of the Moon                                                                          | PlayStation 5          | 2026-11-17   |
-|  425217 | Futa: Beer & Sex                                                                               | PC (Microsoft Windows) | 2026-11-17   |
-|  422308 | Game Shelver 99: I Must Organize My Steam Library and Defend It Against Pirates With a Shotgun | PC (Microsoft Windows) | 2026-11-17   |
-|  385308 | Milki Delivery                                                                                 | Linux                  | 2026-11-17   |
-|  385308 | Milki Delivery                                                                                 | Mac                    | 2026-11-17   |
-|  385308 | Milki Delivery                                                                                 | PC (Microsoft Windows) | 2026-11-17   |
-|  237123 | Moonlight Peaks                                                                                | PlayStation 5          | 2026-11-17   |
-|  421040 | Muster                                                                                         | Linux                  | 2026-11-17   |
-|  421040 | Muster                                                                                         | Mac                    | 2026-11-17   |
-|  421040 | Muster                                                                                         | PC (Microsoft Windows) | 2026-11-17   |
-|  412204 | Night Train Simulator: Blackout                                                                | PC (Microsoft Windows) | 2026-11-17   |
-|  404154 | Okurek                                                                                         | PC (Microsoft Windows) | 2026-11-17   |
-|  366709 | Ranger’s Path: National Park Simulator                                                         | PlayStation 5          | 2026-11-17   |
-|  366709 | Ranger’s Path: National Park Simulator                                                         | Xbox Series X|S        | 2026-11-17   |
-|  427665 | Roomy                                                                                          | Mac                    | 2026-11-17   |
-|  427665 | Roomy                                                                                          | PC (Microsoft Windows) | 2026-11-17   |
-|  427346 | Rushmark                                                                                       | Android                | 2026-11-17   |
-|  417436 | Steel Gullet                                                                                   | PC (Microsoft Windows) | 2026-11-17   |
-|  422401 | Tomider                                                                                        | PC (Microsoft Windows) | 2026-11-17   |
-|  414076 | Uncosy                                                                                         | PC (Microsoft Windows) | 2026-11-17   |
-|  410966 | Unicorn Academy: Island of Magic                                                               | Nintendo Switch        | 2026-11-17   |
-|  410966 | Unicorn Academy: Island of Magic                                                               | PC (Microsoft Windows) | 2026-11-17   |
-|  410966 | Unicorn Academy: Island of Magic                                                               | PlayStation 4          | 2026-11-17   |
-|  410966 | Unicorn Academy: Island of Magic                                                               | PlayStation 5          | 2026-11-17   |
-|  410966 | Unicorn Academy: Island of Magic                                                               | Xbox One               | 2026-11-17   |
-|  410966 | Unicorn Academy: Island of Magic                                                               | Xbox Series X|S        | 2026-11-17   |
-|  406149 | Zero Sum                                                                                       | Linux                  | 2026-11-17   |
-|  406149 | Zero Sum                                                                                       | Mac                    | 2026-11-17   |
-|  406149 | Zero Sum                                                                                       | PC (Microsoft Windows) | 2026-11-17   |
-|  423808 | Bomb Them Ores                                                                                 | Linux                  | 2026-11-18   |
-|  423808 | Bomb Them Ores                                                                                 | Mac                    | 2026-11-18   |
-|  423808 | Bomb Them Ores                                                                                 | PC (Microsoft Windows) | 2026-11-18   |
-|  410670 | Dark Rail                                                                                      | PC (Microsoft Windows) | 2026-11-18   |
-|  410670 | Dark Rail                                                                                      | PlayStation 5          | 2026-11-18   |
-|  410670 | Dark Rail                                                                                      | Xbox Series X|S        | 2026-11-18   |
-|  318812 | Eletta                                                                                         | PC (Microsoft Windows) | 2026-11-18   |
-|  428580 | Frog Collector                                                                                 | PC (Microsoft Windows) | 2026-11-18   |
-|  420868 | Frog is Crime                                                                                  | PC (Microsoft Windows) | 2026-11-18   |
-|  407329 | Graveyard Orbit                                                                                | PC (Microsoft Windows) | 2026-11-18   |
-|  419163 | Let Me Die                                                                                     | PC (Microsoft Windows) | 2026-11-18   |
-|  412123 | Marque & Reprisal                                                                              | Linux                  | 2026-11-18   |
-|  412123 | Marque & Reprisal                                                                              | Mac                    | 2026-11-18   |
-|  412123 | Marque & Reprisal                                                                              | PC (Microsoft Windows) | 2026-11-18   |
-|  427305 | Tidy Mall Together                                                                             | PC (Microsoft Windows) | 2026-11-18   |
-|  428390 | Tiny Dwellings                                                                                 | PC (Microsoft Windows) | 2026-11-18   |
-|  331378 | Vice: Magic City Mayhem                                                                        | Nintendo Switch        | 2026-11-18   |
-|  331378 | Vice: Magic City Mayhem                                                                        | PC (Microsoft Windows) | 2026-11-18   |
-|  331378 | Vice: Magic City Mayhem                                                                        | PlayStation 5          | 2026-11-18   |
-|  331378 | Vice: Magic City Mayhem                                                                        | Xbox Series X|S        | 2026-11-18   |
-|  429653 | Age of Arca                                                                                    | Meta Quest 3           | 2026-11-19   |
-|  426119 | Beyond the Mist                                                                                | Nintendo Switch        | 2026-11-19   |
-|  425565 | Crumple Toss                                                                                   | PC (Microsoft Windows) | 2026-11-19   |
-|  415858 | CyberKitty: Neon Merge                                                                         | PC (Microsoft Windows) | 2026-11-19   |
-|  413476 | G.E.M. Grab & Exit                                                                             | Linux                  | 2026-11-19   |
-|  413476 | G.E.M. Grab & Exit                                                                             | PC (Microsoft Windows) | 2026-11-19   |
-|  395267 | Gently Packed                                                                                  | PC (Microsoft Windows) | 2026-11-19   |
-|   52189 | Grand Theft Auto VI                                                                            | PlayStation 5          | 2026-11-19   |
-|   52189 | Grand Theft Auto VI                                                                            | Xbox Series X|S        | 2026-11-19   |
-|  407999 | Grand Theft Auto VI: Ultimate Edition                                                          | PlayStation 5          | 2026-11-19   |
-|  407999 | Grand Theft Auto VI: Ultimate Edition                                                          | Xbox Series X|S        | 2026-11-19   |
-|  348658 | Iona's Island                                                                                  | PC (Microsoft Windows) | 2026-11-19   |
-|  425456 | Kuroshio: Neon Blood                                                                           | PC (Microsoft Windows) | 2026-11-19   |
-|  429369 | Loot Hole                                                                                      | Linux                  | 2026-11-19   |
-|  429369 | Loot Hole                                                                                      | Mac                    | 2026-11-19   |
-|  429369 | Loot Hole                                                                                      | PC (Microsoft Windows) | 2026-11-19   |
-|  389330 | Lord of Undead                                                                                 | PC (Microsoft Windows) | 2026-11-19   |
-|  429603 | Mageness                                                                                       | Android                | 2026-11-19   |
-|  429603 | Mageness                                                                                       | iOS                    | 2026-11-19   |
-|  427141 | Monopolize: Tech Empire                                                                        | Android                | 2026-11-19   |
-|  346810 | Phantom Streets                                                                                | PC (Microsoft Windows) | 2026-11-19   |
-|  417016 | Salt of the Earth                                                                              | Linux                  | 2026-11-19   |
-|  417016 | Salt of the Earth                                                                              | Mac                    | 2026-11-19   |
-|  417016 | Salt of the Earth                                                                              | PC (Microsoft Windows) | 2026-11-19   |
-|  371394 | Shrike                                                                                         | PC (Microsoft Windows) | 2026-11-19   |
-|  426960 | Tavern Clicker                                                                                 | PC (Microsoft Windows) | 2026-11-19   |
-|  286340 | The House of Tesla: Definitive Edition                                                         | PlayStation 4          | 2026-11-19   |
-|  286340 | The House of Tesla: Definitive Edition                                                         | PlayStation 5          | 2026-11-19   |
-|  429830 | Untitled Shop Game                                                                             | PC (Microsoft Windows) | 2026-11-19   |
-|  323369 | Volvy’s Adventure: Reslimed                                                                    | PC (Microsoft Windows) | 2026-11-19   |
-|  344669 | Warhammer 40,000: Boltgun 2                                                                    | Nintendo Switch 2      | 2026-11-19   |
-|  398388 | Witch the Showdown                                                                             | PC (Microsoft Windows) | 2026-11-19   |
-|  412422 | Chigusa's Diary                                                                                | PC (Microsoft Windows) | 2026-11-20   |
-|  429595 | Evil Maiden: The Noble Warrior and the Demon Armor                                             | PC (Microsoft Windows) | 2026-11-20   |
-|  429340 | Geo Book                                                                                       | PC (Microsoft Windows) | 2026-11-20   |
-|  429340 | Geo Book                                                                                       | PlayStation 4          | 2026-11-20   |
-|  429340 | Geo Book                                                                                       | PlayStation 5          | 2026-11-20   |
-|  429340 | Geo Book                                                                                       | Xbox One               | 2026-11-20   |
-|  428734 | Kintsugi Cottage                                                                               | Linux                  | 2026-11-20   |
-|  428734 | Kintsugi Cottage                                                                               | Mac                    | 2026-11-20   |
-|  428734 | Kintsugi Cottage                                                                               | PC (Microsoft Windows) | 2026-11-20   |
-|  425454 | Meifu Kanshiki-Ka: The Underworld Forensics Division                                           | PC (Microsoft Windows) | 2026-11-20   |
-|  429503 | Mystery of the Mysterious Futayuri Mystery Dungeon                                             | PC (Microsoft Windows) | 2026-11-20   |
-|  428427 | ReactorX 4                                                                                     | PC (Microsoft Windows) | 2026-11-20   |
-|  428427 | ReactorX 4                                                                                     | Xbox One               | 2026-11-20   |
-+---------+------------------------------------------------------------------------------------------------+------------------------+--------------+
++---------+------------------------------------------+-------------------------------+--------------+
+| game_id | title                                    | platform                      | release_date |
++---------+------------------------------------------+-------------------------------+--------------+
+|  427386 | Neko-nin ExHeart Spin! 2                 | PC (Microsoft Windows)        | 2026-11-28   |
+|  427785 | Ayakashi Profile                         | PC (Microsoft Windows)        | 2026-11-30   |
+|  429682 | Bibliopyre                               | PC (Microsoft Windows)        | 2026-11-30   |
+|  425420 | Collapsle                                | Linux                         | 2026-11-30   |
+|  425420 | Collapsle                                | Mac                           | 2026-11-30   |
+|  425420 | Collapsle                                | PC (Microsoft Windows)        | 2026-11-30   |
+|  339144 | GrimKeep                                 | Linux                         | 2026-11-30   |
+|  339144 | GrimKeep                                 | Mac                           | 2026-11-30   |
+|  339144 | GrimKeep                                 | PC (Microsoft Windows)        | 2026-11-30   |
+|  339144 | GrimKeep                                 | PlayStation 5                 | 2026-11-30   |
+|  260387 | Labyrinth                                | Xbox One                      | 2026-11-30   |
+|  260387 | Labyrinth                                | Xbox Series X|S               | 2026-11-30   |
+|  419878 | Paint Gang                               | Mac                           | 2026-11-30   |
+|  419878 | Paint Gang                               | PC (Microsoft Windows)        | 2026-11-30   |
+|  421566 | Perfectly Folded                         | PC (Microsoft Windows)        | 2026-11-30   |
+|  428917 | Pixel Knight: Nation War                 | iOS                           | 2026-11-30   |
+|  428917 | Pixel Knight: Nation War                 | Web browser                   | 2026-11-30   |
+|  429812 | Raisin Universe                          | PC (Microsoft Windows)        | 2026-11-30   |
+|  428930 | Sort Till You Sleep                      | Mac                           | 2026-11-30   |
+|  428930 | Sort Till You Sleep                      | PC (Microsoft Windows)        | 2026-11-30   |
+|  361859 | Warhammer 40,000: Dawn of War IV         | PC (Microsoft Windows)        | 2026-11-30   |
+|  425952 | Abandoned Below                          | PC (Microsoft Windows)        | 2026-12-01   |
+|  409159 | Affictionate                             | Linux                         | 2026-12-01   |
+|  409159 | Affictionate                             | PC (Microsoft Windows)        | 2026-12-01   |
+|  408915 | Anhedonia: Sanctuary of Ash              | PC (Microsoft Windows)        | 2026-12-01   |
+|  389264 | Atlanta TD                               | Mac                           | 2026-12-01   |
+|  389264 | Atlanta TD                               | PC (Microsoft Windows)        | 2026-12-01   |
+|  413250 | Autobahn Police Simulator 4              | PC (Microsoft Windows)        | 2026-12-01   |
+|  137217 | Beautiful Light                          | PC (Microsoft Windows)        | 2026-12-01   |
+|  424286 | Bloom & Dine                             | PC (Microsoft Windows)        | 2026-12-01   |
+|  425949 | Carrot Count Sheep                       | Mac                           | 2026-12-01   |
+|  425949 | Carrot Count Sheep                       | PC (Microsoft Windows)        | 2026-12-01   |
+|  370203 | Chronal Chain                            | PC (Microsoft Windows)        | 2026-12-01   |
+|  419836 | Crumbeats                                | Linux                         | 2026-12-01   |
+|  419836 | Crumbeats                                | PC (Microsoft Windows)        | 2026-12-01   |
+|  429193 | Dull Ache                                | PC (Microsoft Windows)        | 2026-12-01   |
+|  422570 | Echoes of Another Sky                    | PC (Microsoft Windows)        | 2026-12-01   |
+|  357076 | Edenwound                                | PC (Microsoft Windows)        | 2026-12-01   |
+|  291879 | Elderwood Online                         | Linux                         | 2026-12-01   |
+|  291879 | Elderwood Online                         | Mac                           | 2026-12-01   |
+|  291879 | Elderwood Online                         | PC (Microsoft Windows)        | 2026-12-01   |
+|  322514 | Former Dawn                              | Family Computer               | 2026-12-01   |
+|  322514 | Former Dawn                              | Nintendo Entertainment System | 2026-12-01   |
+|  322515 | Former Dawn                              | PC (Microsoft Windows)        | 2026-12-01   |
+|  428854 | From Cave to Shelf                       | PC (Microsoft Windows)        | 2026-12-01   |
+|  417009 | Graven                                   | PC (Microsoft Windows)        | 2026-12-01   |
+|  414970 | Groundwork                               | Linux                         | 2026-12-01   |
+|  414970 | Groundwork                               | PC (Microsoft Windows)        | 2026-12-01   |
+|  388500 | Hag's Hand                               | PC (Microsoft Windows)        | 2026-12-01   |
+|  429031 | Hanafuda Solitaire                       | Android                       | 2026-12-01   |
+|  429031 | Hanafuda Solitaire                       | iOS                           | 2026-12-01   |
+|  429031 | Hanafuda Solitaire                       | Mac                           | 2026-12-01   |
+|  429031 | Hanafuda Solitaire                       | PC (Microsoft Windows)        | 2026-12-01   |
+|  428677 | Heal Me Faster                           | Mac                           | 2026-12-01   |
+|  428677 | Heal Me Faster                           | PC (Microsoft Windows)        | 2026-12-01   |
+|  314449 | Hela: Of Mice & Magic                    | Nintendo Switch 2             | 2026-12-01   |
+|  314449 | Hela: Of Mice & Magic                    | PC (Microsoft Windows)        | 2026-12-01   |
+|  314449 | Hela: Of Mice & Magic                    | PlayStation 5                 | 2026-12-01   |
+|  314449 | Hela: Of Mice & Magic                    | Xbox Series X|S               | 2026-12-01   |
+|  421654 | Home Reset: Organizing Simulator         | Mac                           | 2026-12-01   |
+|  421654 | Home Reset: Organizing Simulator         | PC (Microsoft Windows)        | 2026-12-01   |
+|  422985 | Ink and Lore                             | Mac                           | 2026-12-01   |
+|  422985 | Ink and Lore                             | PC (Microsoft Windows)        | 2026-12-01   |
+|  414347 | Kaperfahrt                               | PC (Microsoft Windows)        | 2026-12-01   |
+|  429469 | Last Spin: Survive                       | PC (Microsoft Windows)        | 2026-12-01   |
+|  417076 | Last Train to Yotsuya                    | PC (Microsoft Windows)        | 2026-12-01   |
+|  371091 | Legal Beagll: Justice is Argued          | PC (Microsoft Windows)        | 2026-12-01   |
+|  379855 | Merry Crisis                             | Linux                         | 2026-12-01   |
+|  379855 | Merry Crisis                             | Mac                           | 2026-12-01   |
+|  379855 | Merry Crisis                             | PC (Microsoft Windows)        | 2026-12-01   |
+|  425999 | Minato Shokudo: Mirage of the Great Clam | Mac                           | 2026-12-01   |
+|  425999 | Minato Shokudo: Mirage of the Great Clam | PC (Microsoft Windows)        | 2026-12-01   |
+|  425343 | My Snake Likes Apples                    | PC (Microsoft Windows)        | 2026-12-01   |
+|  425914 | Neon & Bones                             | PC (Microsoft Windows)        | 2026-12-01   |
+|  424971 | Nexus: Eternal Ruin                      | PC (Microsoft Windows)        | 2026-12-01   |
+|  410780 | No Elevator                              | PC (Microsoft Windows)        | 2026-12-01   |
+|  373539 | Omert�: Mafia Novel                      | PC (Microsoft Windows)        | 2026-12-01   |
+|  364322 | One More Tower                           | PC (Microsoft Windows)        | 2026-12-01   |
+|  151467 | Palia                                    | Nintendo Switch 2             | 2026-12-01   |
+|  366246 | Patricide                                | PC (Microsoft Windows)        | 2026-12-01   |
+|  121932 | Possessions                              | Linux                         | 2026-12-01   |
+|  121932 | Possessions                              | Mac                           | 2026-12-01   |
+|  397059 | Redstream Dispatch                       | PC (Microsoft Windows)        | 2026-12-01   |
+|   27907 | Rhythm Doctor                            | Nintendo Switch               | 2026-12-01   |
+|   27907 | Rhythm Doctor                            | Nintendo Switch 2             | 2026-12-01   |
+|  345213 | Rise of Fati                             | PC (Microsoft Windows)        | 2026-12-01   |
+|  420315 | Roll for Order: Sort Every Set!          | PC (Microsoft Windows)        | 2026-12-01   |
+|  424231 | Room Movers                              | PC (Microsoft Windows)        | 2026-12-01   |
+|  403309 | Salmon                                   | PC (Microsoft Windows)        | 2026-12-01   |
+|  423893 | Senti Metrica                            | PC (Microsoft Windows)        | 2026-12-01   |
+|  426258 | Shaft Happens                            | PC (Microsoft Windows)        | 2026-12-01   |
+|  358369 | Silicone Heart                           | PC (Microsoft Windows)        | 2026-12-01   |
+|  358951 | Slide Soldiers                           | PC (Microsoft Windows)        | 2026-12-01   |
+|  418096 | Snackrifice                              | PC (Microsoft Windows)        | 2026-12-01   |
+|  429113 | Sort of the Apocalypse                   | PC (Microsoft Windows)        | 2026-12-01   |
+|  408339 | SpringTale                               | Mac                           | 2026-12-01   |
+|  408339 | SpringTale                               | PC (Microsoft Windows)        | 2026-12-01   |
+|  426486 | Stay On the White Lines                  | PC (Microsoft Windows)        | 2026-12-01   |
+|  354760 | SweetCanvas                              | PC (Microsoft Windows)        | 2026-12-01   |
+|  112074 | The Eternal Castle: Remastered           | Xbox One                      | 2026-12-01   |
+|  112074 | The Eternal Castle: Remastered           | Xbox Series X|S               | 2026-12-01   |
++---------+------------------------------------------+-------------------------------+--------------+
 +----------------------------------------------------------+
 | test                                                     |
 +----------------------------------------------------------+
 | Feature 2b: upcoming releases for pixelpanda after today |
 +----------------------------------------------------------+
-+---------+------------------------------------------------------------------------------------------------+------------------------+--------------+
-| game_id | title                                                                                          | platform               | release_date |
-+---------+------------------------------------------------------------------------------------------------+------------------------+--------------+
-|  425791 | Angel Investor Simulator                                                                       | PC (Microsoft Windows) | 2026-11-17   |
-|  425580 | Arcade Warlord                                                                                 | PC (Microsoft Windows) | 2026-11-17   |
-|  365278 | Australia Did It: End-of-the-World Railway Defense Business                                    | PC (Microsoft Windows) | 2026-11-17   |
-|  412590 | Ball Picker: Clean Up the Golf Yard                                                            | PC (Microsoft Windows) | 2026-11-17   |
-|  423763 | Dravora                                                                                        | PC (Microsoft Windows) | 2026-11-17   |
-|  318167 | Duck Side of the Moon                                                                          | PlayStation 5          | 2026-11-17   |
-|  425217 | Futa: Beer & Sex                                                                               | PC (Microsoft Windows) | 2026-11-17   |
-|  422308 | Game Shelver 99: I Must Organize My Steam Library and Defend It Against Pirates With a Shotgun | PC (Microsoft Windows) | 2026-11-17   |
-|  385308 | Milki Delivery                                                                                 | PC (Microsoft Windows) | 2026-11-17   |
-|  237123 | Moonlight Peaks                                                                                | PlayStation 5          | 2026-11-17   |
-|  421040 | Muster                                                                                         | PC (Microsoft Windows) | 2026-11-17   |
-|  412204 | Night Train Simulator: Blackout                                                                | PC (Microsoft Windows) | 2026-11-17   |
-|  404154 | Okurek                                                                                         | PC (Microsoft Windows) | 2026-11-17   |
-|  366709 | Ranger’s Path: National Park Simulator                                                         | PlayStation 5          | 2026-11-17   |
-|  427665 | Roomy                                                                                          | PC (Microsoft Windows) | 2026-11-17   |
-|  417436 | Steel Gullet                                                                                   | PC (Microsoft Windows) | 2026-11-17   |
-|  422401 | Tomider                                                                                        | PC (Microsoft Windows) | 2026-11-17   |
-|  414076 | Uncosy                                                                                         | PC (Microsoft Windows) | 2026-11-17   |
-|  410966 | Unicorn Academy: Island of Magic                                                               | PC (Microsoft Windows) | 2026-11-17   |
-|  410966 | Unicorn Academy: Island of Magic                                                               | PlayStation 5          | 2026-11-17   |
-|  406149 | Zero Sum                                                                                       | PC (Microsoft Windows) | 2026-11-17   |
-|  423808 | Bomb Them Ores                                                                                 | PC (Microsoft Windows) | 2026-11-18   |
-|  410670 | Dark Rail                                                                                      | PC (Microsoft Windows) | 2026-11-18   |
-|  410670 | Dark Rail                                                                                      | PlayStation 5          | 2026-11-18   |
-|  318812 | Eletta                                                                                         | PC (Microsoft Windows) | 2026-11-18   |
-|  428580 | Frog Collector                                                                                 | PC (Microsoft Windows) | 2026-11-18   |
-|  420868 | Frog is Crime                                                                                  | PC (Microsoft Windows) | 2026-11-18   |
-|  407329 | Graveyard Orbit                                                                                | PC (Microsoft Windows) | 2026-11-18   |
-|  419163 | Let Me Die                                                                                     | PC (Microsoft Windows) | 2026-11-18   |
-|  412123 | Marque & Reprisal                                                                              | PC (Microsoft Windows) | 2026-11-18   |
-|  427305 | Tidy Mall Together                                                                             | PC (Microsoft Windows) | 2026-11-18   |
-|  428390 | Tiny Dwellings                                                                                 | PC (Microsoft Windows) | 2026-11-18   |
-|  331378 | Vice: Magic City Mayhem                                                                        | PC (Microsoft Windows) | 2026-11-18   |
-|  331378 | Vice: Magic City Mayhem                                                                        | PlayStation 5          | 2026-11-18   |
-|  425565 | Crumple Toss                                                                                   | PC (Microsoft Windows) | 2026-11-19   |
-|  415858 | CyberKitty: Neon Merge                                                                         | PC (Microsoft Windows) | 2026-11-19   |
-|  413476 | G.E.M. Grab & Exit                                                                             | PC (Microsoft Windows) | 2026-11-19   |
-|  395267 | Gently Packed                                                                                  | PC (Microsoft Windows) | 2026-11-19   |
-|   52189 | Grand Theft Auto VI                                                                            | PlayStation 5          | 2026-11-19   |
-|  407999 | Grand Theft Auto VI: Ultimate Edition                                                          | PlayStation 5          | 2026-11-19   |
-|  348658 | Iona's Island                                                                                  | PC (Microsoft Windows) | 2026-11-19   |
-|  425456 | Kuroshio: Neon Blood                                                                           | PC (Microsoft Windows) | 2026-11-19   |
-|  429369 | Loot Hole                                                                                      | PC (Microsoft Windows) | 2026-11-19   |
-|  389330 | Lord of Undead                                                                                 | PC (Microsoft Windows) | 2026-11-19   |
-|  346810 | Phantom Streets                                                                                | PC (Microsoft Windows) | 2026-11-19   |
-|  417016 | Salt of the Earth                                                                              | PC (Microsoft Windows) | 2026-11-19   |
-|  371394 | Shrike                                                                                         | PC (Microsoft Windows) | 2026-11-19   |
-|  426960 | Tavern Clicker                                                                                 | PC (Microsoft Windows) | 2026-11-19   |
-|  286340 | The House of Tesla: Definitive Edition                                                         | PlayStation 5          | 2026-11-19   |
-|  429830 | Untitled Shop Game                                                                             | PC (Microsoft Windows) | 2026-11-19   |
-|  323369 | Volvy’s Adventure: Reslimed                                                                    | PC (Microsoft Windows) | 2026-11-19   |
-|  398388 | Witch the Showdown                                                                             | PC (Microsoft Windows) | 2026-11-19   |
-|  412422 | Chigusa's Diary                                                                                | PC (Microsoft Windows) | 2026-11-20   |
-|  429595 | Evil Maiden: The Noble Warrior and the Demon Armor                                             | PC (Microsoft Windows) | 2026-11-20   |
-|  429340 | Geo Book                                                                                       | PC (Microsoft Windows) | 2026-11-20   |
-|  429340 | Geo Book                                                                                       | PlayStation 5          | 2026-11-20   |
-|  428734 | Kintsugi Cottage                                                                               | PC (Microsoft Windows) | 2026-11-20   |
-|  425454 | Meifu Kanshiki-Ka: The Underworld Forensics Division                                           | PC (Microsoft Windows) | 2026-11-20   |
-|  429503 | Mystery of the Mysterious Futayuri Mystery Dungeon                                             | PC (Microsoft Windows) | 2026-11-20   |
-|  428427 | ReactorX 4                                                                                     | PC (Microsoft Windows) | 2026-11-20   |
-|  379196 | Resequence: The Orchard                                                                        | PC (Microsoft Windows) | 2026-11-20   |
-|  417573 | Resettle                                                                                       | PC (Microsoft Windows) | 2026-11-20   |
-|  429702 | Ritebound                                                                                      | PC (Microsoft Windows) | 2026-11-20   |
-|  428329 | Snarkle!                                                                                       | PC (Microsoft Windows) | 2026-11-20   |
-|  429102 | Tidy Up the Flower Shop: Christmas                                                             | PC (Microsoft Windows) | 2026-11-20   |
-|  421309 | Wand Keeper                                                                                    | PC (Microsoft Windows) | 2026-11-20   |
-|  427229 | Whispering Eclipsia                                                                            | PC (Microsoft Windows) | 2026-11-20   |
-|  429302 | Etranger In the City of Doom                                                                   | PC (Microsoft Windows) | 2026-11-21   |
-|  419509 | Zombie Police: Midsummer Unhappy New Year                                                      | PC (Microsoft Windows) | 2026-11-22   |
-|  419157 | Blackout Route                                                                                 | PC (Microsoft Windows) | 2026-11-23   |
-|  407686 | Circuit Keep                                                                                   | PC (Microsoft Windows) | 2026-11-23   |
-|  428602 | Command at Your Own Risk                                                                       | PC (Microsoft Windows) | 2026-11-23   |
-|  391666 | Demon Eye                                                                                      | PC (Microsoft Windows) | 2026-11-23   |
-|  426487 | Heya! Sumo Manager                                                                             | PC (Microsoft Windows) | 2026-11-23   |
-|  414005 | Jaden Industries                                                                               | PC (Microsoft Windows) | 2026-11-23   |
-|  428884 | Terminus: Day Zero                                                                             | PC (Microsoft Windows) | 2026-11-23   |
-|  422441 | A Drop of Magenta                                                                              | PC (Microsoft Windows) | 2026-11-24   |
-|  428391 | Chop Loop                                                                                      | PC (Microsoft Windows) | 2026-11-24   |
-|  419955 | Ezalm: Magic's Memory                                                                          | PC (Microsoft Windows) | 2026-11-24   |
-|  210980 | Jurassic Architect                                                                             | PC (Microsoft Windows) | 2026-11-24   |
-|  429115 | Karakara 3                                                                                     | PC (Microsoft Windows) | 2026-11-24   |
-|  253915 | Light of Atlantis                                                                              | PC (Microsoft Windows) | 2026-11-24   |
-|  427422 | No Asteroids                                                                                   | PC (Microsoft Windows) | 2026-11-24   |
-|  425282 | Rally Point: 3030                                                                              | PC (Microsoft Windows) | 2026-11-24   |
-|  428018 | Zero Mass                                                                                      | PC (Microsoft Windows) | 2026-11-24   |
-|  370782 | Arctic Drive                                                                                   | PC (Microsoft Windows) | 2026-11-25   |
-|  396301 | Expelled from Paradise: The Stellar Angel                                                      | PC (Microsoft Windows) | 2026-11-25   |
-|  419580 | Fireworks Incremental                                                                          | PC (Microsoft Windows) | 2026-11-25   |
-|  376669 | Last Watchtower                                                                                | PC (Microsoft Windows) | 2026-11-25   |
-|  428313 | Needle in a Haystack Simulator in a Haystack of Needle in a Haystack Simulators                | PC (Microsoft Windows) | 2026-11-25   |
-|  428578 | Sort On The Ball                                                                               | PC (Microsoft Windows) | 2026-11-25   |
-|  409993 | Turbo Turkey                                                                                   | PC (Microsoft Windows) | 2026-11-25   |
-|  335232 | Appulse                                                                                        | PC (Microsoft Windows) | 2026-11-26   |
-|  427408 | Ashen Testament                                                                                | PC (Microsoft Windows) | 2026-11-26   |
-|  292809 | Azur Promilia                                                                                  | PC (Microsoft Windows) | 2026-11-26   |
-|  397955 | Everlasting Flowers: First Press Limited Special Edition                                       | PC (Microsoft Windows) | 2026-11-26   |
-|  422205 | Fool's Trigger                                                                                 | PC (Microsoft Windows) | 2026-11-26   |
-|  429345 | Gravity Switch                                                                                 | PC (Microsoft Windows) | 2026-11-26   |
-|  394580 | Koganei-sou to Konjiki no Agehachou                                                            | PC (Microsoft Windows) | 2026-11-26   |
-|  412114 | Marupoyo: The Round Chick's Adventure                                                          | PC (Microsoft Windows) | 2026-11-26   |
-|  412114 | Marupoyo: The Round Chick's Adventure                                                          | PlayStation 5          | 2026-11-26   |
-+---------+------------------------------------------------------------------------------------------------+------------------------+--------------+
++---------+-------------------------------------------+------------------------+--------------+
+| game_id | title                                     | platform               | release_date |
++---------+-------------------------------------------+------------------------+--------------+
+|  427386 | Neko-nin ExHeart Spin! 2                  | PC (Microsoft Windows) | 2026-11-28   |
+|  427785 | Ayakashi Profile                          | PC (Microsoft Windows) | 2026-11-30   |
+|  429682 | Bibliopyre                                | PC (Microsoft Windows) | 2026-11-30   |
+|  425420 | Collapsle                                 | PC (Microsoft Windows) | 2026-11-30   |
+|  339144 | GrimKeep                                  | PC (Microsoft Windows) | 2026-11-30   |
+|  339144 | GrimKeep                                  | PlayStation 5          | 2026-11-30   |
+|  419878 | Paint Gang                                | PC (Microsoft Windows) | 2026-11-30   |
+|  421566 | Perfectly Folded                          | PC (Microsoft Windows) | 2026-11-30   |
+|  429812 | Raisin Universe                           | PC (Microsoft Windows) | 2026-11-30   |
+|  428930 | Sort Till You Sleep                       | PC (Microsoft Windows) | 2026-11-30   |
+|  361859 | Warhammer 40,000: Dawn of War IV          | PC (Microsoft Windows) | 2026-11-30   |
+|  425952 | Abandoned Below                           | PC (Microsoft Windows) | 2026-12-01   |
+|  409159 | Affictionate                              | PC (Microsoft Windows) | 2026-12-01   |
+|  408915 | Anhedonia: Sanctuary of Ash               | PC (Microsoft Windows) | 2026-12-01   |
+|  389264 | Atlanta TD                                | PC (Microsoft Windows) | 2026-12-01   |
+|  413250 | Autobahn Police Simulator 4               | PC (Microsoft Windows) | 2026-12-01   |
+|  137217 | Beautiful Light                           | PC (Microsoft Windows) | 2026-12-01   |
+|  424286 | Bloom & Dine                              | PC (Microsoft Windows) | 2026-12-01   |
+|  425949 | Carrot Count Sheep                        | PC (Microsoft Windows) | 2026-12-01   |
+|  370203 | Chronal Chain                             | PC (Microsoft Windows) | 2026-12-01   |
+|  419836 | Crumbeats                                 | PC (Microsoft Windows) | 2026-12-01   |
+|  429193 | Dull Ache                                 | PC (Microsoft Windows) | 2026-12-01   |
+|  422570 | Echoes of Another Sky                     | PC (Microsoft Windows) | 2026-12-01   |
+|  357076 | Edenwound                                 | PC (Microsoft Windows) | 2026-12-01   |
+|  291879 | Elderwood Online                          | PC (Microsoft Windows) | 2026-12-01   |
+|  322515 | Former Dawn                               | PC (Microsoft Windows) | 2026-12-01   |
+|  428854 | From Cave to Shelf                        | PC (Microsoft Windows) | 2026-12-01   |
+|  417009 | Graven                                    | PC (Microsoft Windows) | 2026-12-01   |
+|  414970 | Groundwork                                | PC (Microsoft Windows) | 2026-12-01   |
+|  388500 | Hag's Hand                                | PC (Microsoft Windows) | 2026-12-01   |
+|  429031 | Hanafuda Solitaire                        | PC (Microsoft Windows) | 2026-12-01   |
+|  428677 | Heal Me Faster                            | PC (Microsoft Windows) | 2026-12-01   |
+|  314449 | Hela: Of Mice & Magic                     | PC (Microsoft Windows) | 2026-12-01   |
+|  314449 | Hela: Of Mice & Magic                     | PlayStation 5          | 2026-12-01   |
+|  421654 | Home Reset: Organizing Simulator          | PC (Microsoft Windows) | 2026-12-01   |
+|  422985 | Ink and Lore                              | PC (Microsoft Windows) | 2026-12-01   |
+|  414347 | Kaperfahrt                                | PC (Microsoft Windows) | 2026-12-01   |
+|  429469 | Last Spin: Survive                        | PC (Microsoft Windows) | 2026-12-01   |
+|  417076 | Last Train to Yotsuya                     | PC (Microsoft Windows) | 2026-12-01   |
+|  371091 | Legal Beagll: Justice is Argued           | PC (Microsoft Windows) | 2026-12-01   |
+|  379855 | Merry Crisis                              | PC (Microsoft Windows) | 2026-12-01   |
+|  425999 | Minato Shokudo: Mirage of the Great Clam  | PC (Microsoft Windows) | 2026-12-01   |
+|  425343 | My Snake Likes Apples                     | PC (Microsoft Windows) | 2026-12-01   |
+|  425914 | Neon & Bones                              | PC (Microsoft Windows) | 2026-12-01   |
+|  424971 | Nexus: Eternal Ruin                       | PC (Microsoft Windows) | 2026-12-01   |
+|  410780 | No Elevator                               | PC (Microsoft Windows) | 2026-12-01   |
+|  373539 | Omert�: Mafia Novel                       | PC (Microsoft Windows) | 2026-12-01   |
+|  364322 | One More Tower                            | PC (Microsoft Windows) | 2026-12-01   |
+|  366246 | Patricide                                 | PC (Microsoft Windows) | 2026-12-01   |
+|  397059 | Redstream Dispatch                        | PC (Microsoft Windows) | 2026-12-01   |
+|  345213 | Rise of Fati                              | PC (Microsoft Windows) | 2026-12-01   |
+|  420315 | Roll for Order: Sort Every Set!           | PC (Microsoft Windows) | 2026-12-01   |
+|  424231 | Room Movers                               | PC (Microsoft Windows) | 2026-12-01   |
+|  403309 | Salmon                                    | PC (Microsoft Windows) | 2026-12-01   |
+|  423893 | Senti Metrica                             | PC (Microsoft Windows) | 2026-12-01   |
+|  426258 | Shaft Happens                             | PC (Microsoft Windows) | 2026-12-01   |
+|  358369 | Silicone Heart                            | PC (Microsoft Windows) | 2026-12-01   |
+|  358951 | Slide Soldiers                            | PC (Microsoft Windows) | 2026-12-01   |
+|  418096 | Snackrifice                               | PC (Microsoft Windows) | 2026-12-01   |
+|  429113 | Sort of the Apocalypse                    | PC (Microsoft Windows) | 2026-12-01   |
+|  408339 | SpringTale                                | PC (Microsoft Windows) | 2026-12-01   |
+|  426486 | Stay On the White Lines                   | PC (Microsoft Windows) | 2026-12-01   |
+|  354760 | SweetCanvas                               | PC (Microsoft Windows) | 2026-12-01   |
+|  423787 | The First Pixel                           | PC (Microsoft Windows) | 2026-12-01   |
+|  422683 | Tin Coffins                               | PC (Microsoft Windows) | 2026-12-01   |
+|  417074 | Tinker's Nook                             | PC (Microsoft Windows) | 2026-12-01   |
+|  417575 | Trenchblocks                              | PC (Microsoft Windows) | 2026-12-01   |
+|  345177 | UnderMire                                 | PC (Microsoft Windows) | 2026-12-01   |
+|  419732 | Void Skirmisher                           | PC (Microsoft Windows) | 2026-12-01   |
+|  412065 | Wizalign                                  | PC (Microsoft Windows) | 2026-12-01   |
+|  421111 | Zaploopa 4040                             | PC (Microsoft Windows) | 2026-12-01   |
+|  398088 | Deeper Still                              | PC (Microsoft Windows) | 2026-12-02   |
+|  428905 | Duskcrawler Minesweeper RPG               | PC (Microsoft Windows) | 2026-12-02   |
+|  424117 | Fieldmade                                 | PC (Microsoft Windows) | 2026-12-02   |
+|  293035 | Luma Island                               | PlayStation 5          | 2026-12-02   |
+|  388347 | Manifesto                                 | PC (Microsoft Windows) | 2026-12-02   |
+|  326858 | Mombo Combo Legacy                        | PC (Microsoft Windows) | 2026-12-02   |
+|  326858 | Mombo Combo Legacy                        | PlayStation 5          | 2026-12-02   |
+|  308033 | Night Machine                             | PC (Microsoft Windows) | 2026-12-02   |
+|  429051 | Sam, We Talked About This                 | PC (Microsoft Windows) | 2026-12-02   |
+|  428904 | Scrap Slot Arena                          | PC (Microsoft Windows) | 2026-12-02   |
+|  337502 | Sheeple                                   | PC (Microsoft Windows) | 2026-12-02   |
+|  404057 | System 21                                 | PC (Microsoft Windows) | 2026-12-02   |
+|  259708 | The Great Villainess: Strategy of Lily    | PlayStation 5          | 2026-12-02   |
+|  427147 | The Veil Express                          | PC (Microsoft Windows) | 2026-12-02   |
+|  420916 | Tidy up the Backrooms                     | PC (Microsoft Windows) | 2026-12-02   |
+|  411998 | Tidy Wizard: A Place For Every Plate      | PC (Microsoft Windows) | 2026-12-02   |
+|  280572 | Aeterna Lucis                             | PC (Microsoft Windows) | 2026-12-03   |
+|  280572 | Aeterna Lucis                             | PlayStation 5          | 2026-12-03   |
+|  359867 | Akashic Slingshot                         | PC (Microsoft Windows) | 2026-12-03   |
+|  404738 | Apple Crumble                             | PC (Microsoft Windows) | 2026-12-03   |
+|  388722 | Bloomies                                  | PC (Microsoft Windows) | 2026-12-03   |
+|  424797 | Chief? About That File...                 | PC (Microsoft Windows) | 2026-12-03   |
+|  420911 | Click Bait                                | PC (Microsoft Windows) | 2026-12-03   |
+|  420588 | Debauchery & Magic                        | PC (Microsoft Windows) | 2026-12-03   |
+|  403174 | Dragon Quest Monsters: The Withered World | PC (Microsoft Windows) | 2026-12-03   |
+|  403174 | Dragon Quest Monsters: The Withered World | PlayStation 5          | 2026-12-03   |
+|  415120 | Dumpster Gang                             | PC (Microsoft Windows) | 2026-12-03   |
+|  425951 | E.S.D.E.                                  | PC (Microsoft Windows) | 2026-12-03   |
+|  333201 | Edge of Memories                          | PC (Microsoft Windows) | 2026-12-03   |
+|  333201 | Edge of Memories                          | PlayStation 5          | 2026-12-03   |
++---------+-------------------------------------------+------------------------+--------------+
 +---------------------------------------------+
 | test                                        |
 +---------------------------------------------+
@@ -376,6 +376,26 @@
 +------------------------------------------------------------+
 | Feature 3b: pixelpanda updates Soma to playing, 12.5 hours |
 +------------------------------------------------------------+
++--------------+
+| rows_updated |
++--------------+
+|            1 |
++--------------+
++------------+-------+---------+--------------+
+| username   | title | status  | hours_played |
++------------+-------+---------+--------------+
+| pixelpanda | Soma  | playing |         12.5 |
++------------+-------+---------+--------------+
++-------------------------------------------------------------------------+
+| test                                                                    |
++-------------------------------------------------------------------------+
+| Feature 3b (R11): a stale save, still expecting backlog, 0, is rejected |
++-------------------------------------------------------------------------+
++--------------+
+| rows_updated |
++--------------+
+|            0 |
++--------------+
 +------------+-------+---------+--------------+
 | username   | title | status  | hours_played |
 +------------+-------+---------+--------------+

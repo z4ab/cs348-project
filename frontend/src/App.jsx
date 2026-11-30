@@ -5,12 +5,17 @@ const getJson = (url) => fetch(url).then((r) => {
   return r.json()
 })
 
+// Sends a JSON request and returns the HTTP status and the error message to show ('' on success).
+async function request(method, url, body) {
+  const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+  if (res.ok) return { status: res.status, error: '' }
+  const detail = await res.json().then((b) => b.detail, () => res.statusText)
+  return { status: res.status, error: typeof detail === 'string' ? detail : 'Invalid input' }
+}
+
 // Sends a JSON request and returns the error message to show, or '' on success.
 async function send(method, url, body) {
-  const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-  if (res.ok) return ''
-  const detail = await res.json().then((b) => b.detail, () => res.statusText)
-  return typeof detail === 'string' ? detail : 'Invalid input'
+  return (await request(method, url, body)).error
 }
 
 const STATUSES = ['backlog', 'playing', 'completed']
@@ -95,7 +100,7 @@ function EntryRow({ entry, onSave }) {
       </td>
       <td><input type="number" min="0" step="0.1" value={hours} onChange={(e) => setHours(e.target.value)} /></td>
       <td>{entry.added_at}</td>
-      <td><button onClick={() => onSave(entry.game_id, status, hours)}>Save</button></td>
+      <td><button onClick={() => onSave(entry, status, hours)}>Save</button></td>
     </tr>
   )
 }
@@ -231,10 +236,17 @@ function Library() {
     }
   }
 
-  async function update(gameId, status, hours) {
-    const err = await send('PUT', `/api/users/${userId}/library/${gameId}`, { status, hours_played: hours })
+  // R11: entry holds the values this page loaded. The backend only saves if the row still has
+  // them, and returns 409 if another device changed it since. Then reload to show the new values.
+  async function update(entry, status, hours) {
+    const { status: code, error: err } = await request('PUT', `/api/users/${userId}/library/${entry.game_id}`, {
+      status,
+      hours_played: hours,
+      expected_status: entry.status,
+      expected_hours_played: entry.hours_played,
+    })
     setError(err)
-    if (!err) load(userId)
+    if (!err || code === 409) load(userId)
   }
 
   return (

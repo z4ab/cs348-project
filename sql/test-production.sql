@@ -134,11 +134,34 @@ WHERE u.username = 'pixelpanda';
 
 SELECT 'Feature 3b: pixelpanda updates Soma to playing, 12.5 hours' AS test;
 
+-- R11: the save only applies if the row still has the values the page loaded (backlog, 0).
 UPDATE library_entry
 SET status = 'playing',
     hours_played = 12.5
 WHERE user_id = (SELECT user_id FROM app_user WHERE username = 'pixelpanda')
-  AND game_id = 9727;
+  AND game_id = 9727
+  AND status = 'backlog' AND hours_played = 0;
+
+SELECT ROW_COUNT() AS rows_updated;
+
+SELECT u.username, g.title, le.status, le.hours_played
+FROM library_entry le
+JOIN app_user u ON le.user_id = u.user_id
+JOIN game g ON le.game_id = g.game_id
+WHERE u.username = 'pixelpanda';
+
+SELECT 'Feature 3b (R11): a stale save, still expecting backlog, 0, is rejected' AS test;
+
+-- A second device loaded the entry before 3b and saves 15.0 hours. The row is now
+-- playing, 12.5, so nothing matches, nothing is written, and the app returns 409.
+UPDATE library_entry
+SET status = 'playing',
+    hours_played = 15.0
+WHERE user_id = (SELECT user_id FROM app_user WHERE username = 'pixelpanda')
+  AND game_id = 9727
+  AND status = 'backlog' AND hours_played = 0;
+
+SELECT ROW_COUNT() AS rows_updated;
 
 SELECT u.username, g.title, le.status, le.hours_played
 FROM library_entry le
