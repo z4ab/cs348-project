@@ -23,9 +23,14 @@ MySQL + FastAPI (raw SQL via `pymysql`) + React (Vite).
 - `scripts/fetch_igdb.py`: downloads every main IGDB game with a release date into `data/raw/igdb/`
 - `scripts/fetch_steam_owners.py`: downloads Steam owner ranges into `data/raw/steam/`
 - `scripts/build_production.py`: builds the production dataset from the raw pulls
+- `scripts/concurrency_timing.py`: times the R11 sessions and runs many clients on one row (output in `docs/concurrency/timing.out`)
 - `backend/`: FastAPI application
 - `frontend/`: React application
 - `docs/feature-tests.md`, `docs/screenshots/`: test steps and screenshots for Features 1-5 on the production database
+- `docs/concurrency/`: R11, the lost update on library entries
+  - `anomaly.md`: the anomaly in two `mysql` sessions (R11a)
+  - `fix.md`, `screenshots/`: the optimistic check, the rerun and the browser test (R11b)
+  - `timing.md`, `timing.out`: session timings and many clients on one row (R11c)
 
 ## Create and load the sample database
 

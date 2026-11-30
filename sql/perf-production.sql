@@ -137,20 +137,27 @@ INSERT INTO library_entry (user_id, game_id, status, hours_played) VALUES (1, 24
 SET @pattern = 'INSERT INTO library_entry%';
 EXECUTE timing USING @pattern;
 
+-- R11 added "AND status = ? AND hours_played = ?" to this UPDATE (the values the page loaded).
+-- The Feature 3 timings in sql/perf-production.out were measured before that change. EXPLAIN
+-- of the old and new UPDATE gives the same plan: a range scan on PRIMARY with
+-- key (user_id, game_id), 1 row, "Using where". The two extra conditions are checked on that one row,
+-- so the timing is not expected to change. The R11c timings measure the UPDATE with the check.
 SELECT 'Feature 3: update a library entry' AS test;
 
 EXPLAIN
 UPDATE library_entry
 SET status = 'playing', hours_played = 12.5
-WHERE user_id = 1 AND game_id = 9727;
+WHERE user_id = 1 AND game_id = 9727
+  AND status = 'backlog' AND hours_played = 0;
 
--- Warm-up, then five timed runs, each on a different game.
-UPDATE library_entry SET status = 'playing', hours_played = 12.5 WHERE user_id = 1 AND game_id = 9727;
-UPDATE library_entry SET status = 'playing', hours_played = 12.5 WHERE user_id = 1 AND game_id = 1020;
-UPDATE library_entry SET status = 'playing', hours_played = 12.5 WHERE user_id = 1 AND game_id = 17000;
-UPDATE library_entry SET status = 'playing', hours_played = 12.5 WHERE user_id = 1 AND game_id = 114795;
-UPDATE library_entry SET status = 'playing', hours_played = 12.5 WHERE user_id = 1 AND game_id = 27789;
-UPDATE library_entry SET status = 'playing', hours_played = 12.5 WHERE user_id = 1 AND game_id = 24654;
+-- Warm-up, then five timed runs, each on a different game. Each row was inserted above as
+-- backlog, 0, so the R11 check (the values the page loaded) matches and every UPDATE writes.
+UPDATE library_entry SET status = 'playing', hours_played = 12.5 WHERE user_id = 1 AND game_id = 9727 AND status = 'backlog' AND hours_played = 0;
+UPDATE library_entry SET status = 'playing', hours_played = 12.5 WHERE user_id = 1 AND game_id = 1020 AND status = 'backlog' AND hours_played = 0;
+UPDATE library_entry SET status = 'playing', hours_played = 12.5 WHERE user_id = 1 AND game_id = 17000 AND status = 'backlog' AND hours_played = 0;
+UPDATE library_entry SET status = 'playing', hours_played = 12.5 WHERE user_id = 1 AND game_id = 114795 AND status = 'backlog' AND hours_played = 0;
+UPDATE library_entry SET status = 'playing', hours_played = 12.5 WHERE user_id = 1 AND game_id = 27789 AND status = 'backlog' AND hours_played = 0;
+UPDATE library_entry SET status = 'playing', hours_played = 12.5 WHERE user_id = 1 AND game_id = 24654 AND status = 'backlog' AND hours_played = 0;
 
 SET @pattern = 'UPDATE library_entry%';
 EXECUTE timing USING @pattern;

@@ -1,0 +1,19 @@
+MySQL 8.0.46, isolation REPEATABLE-READ, row: user 15, game 121129
+
+Part 1: A adds 2 hours, B adds 3, starting at 14.4. Correct final value: 19.4. 21 runs per scenario after one warm-up. Times in ms.
+
+Scenario                                A median  B median  B first UPDATE  B retries   Final values
+1. No fix, autocommit                      5.101     5.099           4.524          0           17.4
+2. No fix, BEGIN/COMMIT, A holds 200 ms     6.659   210.711         205.277          0           17.4
+3. Optimistic check                        5.448     6.199           0.540          1           19.4
+
+Part 2: N clients each add 1 hour to the same row 10 times, all starting at once. Correct final value: 14.4 + 10N. Median of 5 runs.
+
+  N  Saves |  No fix: lost hours  total ms |  Optimistic: lost hours  retries  total ms
+  1     10 |                 0.0      50.4 |                     0.0        0      54.6
+  2     20 |                10.0      54.8 |                     0.0       16     106.6
+  4     40 |                30.0      57.1 |                     0.0       92     205.0
+  8     80 |                70.0      61.4 |                     0.0      458     458.0
+ 16    160 |               150.0      72.8 |                     0.0     1737     986.7
+
+Row restored: ('playing', Decimal('14.4'))

@@ -51,11 +51,14 @@ LIMIT 101 OFFSET 0;
 
 SELECT 'Feature 3a: report sample, pixelpanda updates Darksiders to playing, 91.0 hours' AS test;
 START TRANSACTION;
+-- R11: the save only applies if the row still has the values the page loaded (completed, 82.8).
 UPDATE library_entry
 SET status = 'playing',
     hours_played = 91.0
 WHERE user_id = (SELECT user_id FROM app_user WHERE username = 'pixelpanda')
-  AND game_id = (SELECT game_id FROM game WHERE title = 'Darksiders');
+  AND game_id = (SELECT game_id FROM game WHERE title = 'Darksiders')
+  AND status = 'completed' AND hours_played = 82.8;
+SELECT ROW_COUNT() AS rows_updated;
 SELECT u.username, g.title, le.status, le.hours_played
 FROM library_entry le
   JOIN app_user u ON le.user_id = u.user_id

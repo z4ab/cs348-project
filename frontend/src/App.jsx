@@ -209,11 +209,17 @@ function MyLibrary({ user, version, onChanged, onOpen }) {
     )
   }
 
+  // R11: entry holds the values this page loaded. The backend only saves if the row still has
+  // them, and returns 409 if another device changed it since. onChanged() reloads either way.
   async function save(entry, change) {
     const next = { ...entry, ...change }
     setEntries(entries.map((e) => (e.game_id === entry.game_id ? next : e)))
-    const err = await send('PUT', `/api/users/${user.user_id}/library/${entry.game_id}`,
-      { status: next.status, hours_played: next.hours_played })
+    const err = await send('PUT', `/api/users/${user.user_id}/library/${entry.game_id}`, {
+      status: next.status,
+      hours_played: next.hours_played,
+      expected_status: entry.status,
+      expected_hours_played: entry.hours_played,
+    })
     setError(err)
     onChanged()
   }
@@ -289,7 +295,12 @@ function LibraryEntryForm({ game, user, entry, onSaved }) {
 
   async function save() {
     const err = entry
-      ? await send('PUT', `/api/users/${user.user_id}/library/${game.game_id}`, { status, hours_played: hours ?? 0 })
+      ? await send('PUT', `/api/users/${user.user_id}/library/${game.game_id}`, {
+        status,
+        hours_played: hours ?? 0,
+        expected_status: entry.status,
+        expected_hours_played: entry.hours_played,
+      })
       : await send('POST', `/api/users/${user.user_id}/library`, { game_id: game.game_id, status, hours_played: hours ?? 0 })
     setError(err)
     if (!err) onSaved()
