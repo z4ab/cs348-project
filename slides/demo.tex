@@ -104,7 +104,7 @@
     & Feature & Presenter \\
     \midrule
     1 & Search by title, platform, genre & \todo{name} \\
-    2 & Upcoming releases on my platforms, not in my library & \todo{name} \\
+    2 & Upcoming releases on my platforms, not in my library & William Ghazal \\
     3 & Library: add a game, update status and hours & \todo{name} \\
     4 & Top-rated games in a genre & \todo{name} \\
     5 & Read, write and edit reviews & \todo{name} \\
@@ -161,7 +161,7 @@
     Feature & Query \\
     \midrule
     1 Search & Join \texttt{game}, \texttt{game\_platform}, \texttt{platform}. \texttt{LIKE} on title, optional platform filter, \texttt{EXISTS} on \texttt{game\_genre}. 100 rows per page. \\
-    2 Upcoming & From \texttt{user\_platform} to \texttt{game\_platform} where \texttt{release\_date > CURDATE()}, \texttt{NOT EXISTS} in the user's \texttt{library\_entry}. \\
+    2 Upcoming & From \texttt{user\_platform} to \texttt{game\_platform} where \texttt{release\_date > CURDATE()}, \texttt{NOT EXISTS} in the user's \texttt{library\_entry}. With no user: every platform, undated (TBA) last. \\
     3 Library & \texttt{SELECT} the user's \texttt{library\_entry} rows, \texttt{INSERT} a new one, \texttt{UPDATE} status and hours with an optimistic check. \\
     4 Top rated & Join \texttt{game\_genre} and \texttt{review}, \texttt{AVG(score)} per game, ignoring \texttt{NULL} scores. Ties broken by rating count, title, id. \texttt{LIMIT 10}. \\
     5 Reviews & \texttt{SELECT} a game's reviews newest first. One \texttt{INSERT \ldots{} ON DUPLICATE KEY UPDATE} writes or edits, since the key is \texttt{(user\_id, game\_id)}. \\
@@ -235,13 +235,13 @@ WHERE user_id = %s AND game_id = %s
       \textbf{Measured} (median of 21 runs, correct answer 19.4)
 
       \vspace{0.3em}
-      \begin{tabular}{@{}lrr@{}}
+      \begin{tabular}{@{}lrrr@{}}
         \toprule
-        & B (ms) & Final \\
+        & A (ms) & B (ms) & Final \\
         \midrule
-        No fix & 5.1 & 17.4 \\
-        No fix, A holds 200 ms & 210.7 & 17.4 \\
-        Optimistic check & 6.2 & \alert{19.4} \\
+        No fix (autocommit) & 5.1 & 5.1 & 17.4 \\
+        No fix, A holds 200 ms & 6.7 & 210.7 & 17.4 \\
+        Optimistic check & 5.4 & 6.2 & \alert{19.4} \\
         \bottomrule
       \end{tabular}
 
@@ -276,7 +276,7 @@ WHERE user_id = %s AND game_id = %s
   \begin{itemize}
     \item A game tracker on 117,660 real games and 25,000 synthetic users
     \item Five features, each backed by SQL we wrote and timed on production data
-    \item Every feature query runs in under 35 ms. Two covering indexes cut Feature 2 by 3x and Feature 4 by a quarter
+    \item Every feature query runs in under 35 ms, except the all-platforms Upcoming view (about 115 ms). Two covering indexes cut Feature 2 by 3x and Feature 4 by a quarter
     \item Found a lost update on library entries and fixed it with an optimistic check: no hours lost at any concurrency we tested
   \end{itemize}
 \end{frame}
