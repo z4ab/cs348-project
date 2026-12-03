@@ -125,7 +125,7 @@
                   minimum width=3.4cm, minimum height=1.6cm, font=\small},
       arr/.style={->, thick, mDarkTeal}]
     \node[box] (fe) {\textbf{React} (Vite)\\browser UI};
-    \node[box, right=1.4cm of fe] (be) {\textbf{FastAPI}\\one endpoint\\per feature};
+    \node[box, right=1.4cm of fe] (be) {\textbf{FastAPI}\\12 JSON\\endpoints};
     \node[box, right=1.4cm of be] (db) {\textbf{MySQL 8}\\Docker Compose};
     \draw[arr] (fe) -- node[above, font=\scriptsize] {JSON} (be);
     \draw[arr] (be) -- node[above, font=\scriptsize] {raw SQL} node[below, font=\scriptsize] {pymysql} (db);
@@ -133,7 +133,7 @@
 
   \vspace{1.2em}
   \begin{itemize}
-    \item No ORM: every query the app runs is one we wrote and measured
+    \item No ORM: every query the app runs is one we wrote, and each feature query is timed
     \item Python scripts pull IGDB and Steam data, write CSVs, \texttt{LOAD DATA} into MySQL
     \item Same database version and config on every machine
   \end{itemize}
@@ -174,7 +174,7 @@
 
 \begin{frame}{Performance on production data}
   \begin{columns}[T]
-    \begin{column}{0.52\textwidth}
+    \begin{column}{0.40\textwidth}
       \footnotesize
       Median of 5 runs after a warm-up (ms)
 
@@ -186,13 +186,15 @@
         F1 title search & 33.3 \\
         F1 platform + genre & 23.1 \\
         F2 one user's upcoming & 18.2 \\
-        F3 read / add / update & 0.15 / 0.07 / 0.09 \\
+        F2 all platforms & 55.4 \\
+        F3 read library & 0.15 \\
+        F3 add / update entry & 0.07 / 0.09 \\
         F4 top 10 Shooter & 23.8 \\
         F5 read / write & 0.27 / 0.08 \\
         \bottomrule
       \end{tabular}
     \end{column}
-    \begin{column}{0.46\textwidth}
+    \begin{column}{0.56\textwidth}
       \footnotesize
       Two indexes from the measurements
 
@@ -276,7 +278,7 @@ WHERE user_id = %s AND game_id = %s
   \begin{itemize}
     \item A game tracker on 117,660 real games and 25,000 synthetic users
     \item Five features, each backed by SQL we wrote and timed on production data
-    \item Every feature query runs in under 35 ms, except the all-platforms Upcoming view (about 115 ms). Two covering indexes cut Feature 2 by 3x and Feature 4 by a quarter
+    \item Every feature query runs in under 35 ms, except the all-platforms Upcoming view (55 ms). Two covering indexes cut a user's upcoming releases by 3x and Feature 4 by a quarter
     \item Found a lost update on library entries and fixed it with an optimistic check: no hours lost at any concurrency we tested
   \end{itemize}
 \end{frame}
