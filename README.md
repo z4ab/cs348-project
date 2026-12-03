@@ -12,6 +12,7 @@ MySQL + FastAPI (raw SQL via `pymysql`) + React (Vite).
   - `load_production.sql`: loads `data/production/*.csv`
   - `test-sample.sql`, `test-sample.out`: feature queries and output on the sample database
   - `test-production.sql`, `test-production.out`: feature queries and output on the production database
+  - `test-edge.sql`, `test-edge.out`: R14 adversarial tests — correct vs incorrect Feature 4 and Feature 1 queries on tiny `TEMPORARY` tables
   - `perf-production.sql`, `perf-production.out`: query plans and timings for all five features, the index before/after comparisons and the too-many-indexes test on the production database (R-c, Task 8)
   - `assumptions-production.sql`, `assumptions-production.out`: tests each schema assumption on the production database. `assumptions-production-before-filter.out` is the output before games without a genre, developer or publisher were dropped.
 - `data/sample/`: small sample dataset, one CSV per table
@@ -31,6 +32,8 @@ MySQL + FastAPI (raw SQL via `pymysql`) + React (Vite).
   - `anomaly.md`: the anomaly in two `mysql` sessions (R11a)
   - `fix.md`, `screenshots/`: the optimistic check, the rerun and the browser test (R11b)
   - `timing.md`, `timing.out`: session timings and many clients on one row (R11c)
+- `docs/report/r14-adversarial.md`: R14 write-up for the final report
+- `docs/d7-study-guide.md`: D7 study guide for the individual question period
 
 ## Create and load the sample database
 
@@ -164,6 +167,27 @@ The production tests cover:
 5. Reading, writing and editing a game's reviews
 
 Transactions with `ROLLBACK` are used for the update and insert tests so that the production database is not permanently modified.
+
+### Adversarial / edge-case queries (R14)
+
+`sql/test-edge.sql` uses temporary tables to test two common SQL mistakes:
+
+- Feature 4: Counting reviews that do not have a rating (NULL handling).
+- Feature 1: Returning duplicate rows when joining games with multiple genres.
+
+For each feature, we run the correct and incorrect queries on the same small dataset and compare their outputs. The output is saved in `sql/test-edge.out`.
+
+#### Using Docker (macOS/Linux)
+
+```bash
+docker compose exec -T mysql mysql -t -u cs348_app -pcs348_pass cs348 < sql/test-edge.sql > sql/test-edge.out
+```
+
+#### Using Docker (Windows PowerShell)
+
+```powershell
+Get-Content sql/test-edge.sql | docker compose exec -T mysql mysql -t -u cs348_app -pcs348_pass cs348 | Out-File -Encoding utf8 sql/test-edge.out
+```
 
 ## Production query performance
 
