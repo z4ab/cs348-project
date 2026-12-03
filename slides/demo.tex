@@ -1,0 +1,414 @@
+% CS 348 Milestone 3 demo slides (E9.2, #20).
+% Build from this directory: latexmk -pdf demo.tex
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme[progressbar=frametitle,numbering=fraction]{metropolis}
+
+\usepackage{appendixnumberbeamer}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\graphicspath{{./}{../docs/screenshots/}{../docs/concurrency/screenshots/}}
+
+\lstset{
+  language=SQL,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\bfseries\color{mLightBrown},
+  commentstyle=\itshape\color{gray},
+  morekeywords={LIMIT,OFFSET,EXISTS,CONCAT,CURDATE,ROUND,AVG,DUPLICATE,KEY,REPLACE},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+}
+
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{TODO:} #1}}
+
+\title{Video Game Tracker}
+\subtitle{CS 348 Fall 2026 \textperiodcentered{} Group 4 \textperiodcentered{} Milestone 3 demo}
+\author{William Ghazal \and Arham Hussain \and Zaid Abdulameer \and Osaru Osagie \and Shiva Arya}
+\date{github.com/z4ab/cs348-project}
+
+\begin{document}
+
+\maketitle
+
+% ---------------------------------------------------------------- D1
+\section{Overview}
+
+\begin{frame}{What the app does}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Players} use it to
+      \begin{itemize}
+        \item search games by title, platform and genre
+        \item see upcoming releases on the platforms they own
+        \item keep a library with status and hours played
+        \item read and write reviews
+        \item see the top-rated games in each genre
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Database admin}
+      \begin{itemize}
+        \item designs the schema and indexes
+        \item imports and refreshes IGDB and Steam data
+        \item manages the MySQL accounts the app uses
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Production data}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \small
+      \textbf{Real}
+      \begin{itemize}
+        \item IGDB: every main game with a release date
+        \item Steam Games Dataset: estimated Steam owner range
+        \item Kept only games with a genre, developer and publisher: 117,660 of 268,184
+      \end{itemize}
+      \textbf{Synthetic} (fixed seed)
+      \begin{itemize}
+        \item users, owned platforms, libraries, reviews
+        \item weighted toward widely owned Steam games
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \footnotesize
+      \begin{tabular}{lr}
+        \toprule
+        Table & Rows \\
+        \midrule
+        game & 117,660 \\
+        game\_platform & 234,882 \\
+        game\_genre & 256,530 \\
+        game\_company & 178,617 \\
+        company & 52,660 \\
+        app\_user & 25,000 \\
+        user\_platform & 77,107 \\
+        library\_entry & 125,339 \\
+        review & 58,389 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- D2
+\section{Live demo}
+
+\begin{frame}{Demo: five features on the production database}
+  \begin{tabular}{@{}llp{0.2\textwidth}@{}}
+    \toprule
+    & Feature & Presenter \\
+    \midrule
+    1 & Search by title, platform, genre & \todo{name} \\
+    2 & Upcoming releases on my platforms, not in my library & William Ghazal \\
+    3 & Library: add a game, update status and hours & \todo{name} \\
+    4 & Top-rated games in a genre & \todo{name} \\
+    5 & Read, write and edit reviews & \todo{name} \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{1em}
+  Inputs for each step are in \texttt{docs/feature-tests.md}.
+\end{frame}
+
+% ---------------------------------------------------------------- D3
+\section{System support}
+
+\begin{frame}{Stack}
+  \centering
+  \begin{tikzpicture}[
+      box/.style={draw=mDarkTeal, rounded corners, thick, align=center,
+                  minimum width=3.4cm, minimum height=1.6cm, font=\small},
+      arr/.style={->, thick, mDarkTeal}]
+    \node[box] (fe) {\textbf{React} (Vite)\\browser UI};
+    \node[box, right=1.4cm of fe] (be) {\textbf{FastAPI}\\12 JSON\\endpoints};
+    \node[box, right=1.4cm of be] (db) {\textbf{MySQL 8}\\Docker Compose};
+    \draw[arr] (fe) -- node[above, font=\scriptsize] {JSON} (be);
+    \draw[arr] (be) -- node[above, font=\scriptsize] {raw SQL} node[below, font=\scriptsize] {pymysql} (db);
+  \end{tikzpicture}
+
+  \vspace{1.2em}
+  \begin{itemize}
+    \item No ORM: every query the app runs is one we wrote, and each feature query is timed
+    \item Python scripts pull IGDB and Steam data, write CSVs, \texttt{LOAD DATA} into MySQL
+    \item Same database version and config on every machine
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{E/R diagram: 5 entities, 6 relationships, 11 tables}
+  \centering
+  \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{er-diagram.png}
+\end{frame}
+
+\begin{frame}{Schema design decisions}
+  \small
+  \begin{itemize}
+    \item \texttt{release\_date} is on ReleasedOn (\texttt{game\_platform}): a game releases on different days per platform
+    \item Reviews is separate from Tracks (\texttt{library\_entry}): a player can review a game without adding it to their library
+    \item Milestone 1 had separate Develops and Publishes. GameCompany now has one row per game and company with \texttt{is\_developer} and \texttt{is\_publisher}, at least one true
+    \item A Steam app id does not guarantee an owner estimate: both bounds are present or both \texttt{NULL}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The query behind each feature}
+  \footnotesize
+  \begin{tabular}{@{}lp{0.8\textwidth}@{}}
+    \toprule
+    Feature & Query \\
+    \midrule
+    1 Search & Join \texttt{game}, \texttt{game\_platform}, \texttt{platform}. \texttt{LIKE} on title, optional platform filter, \texttt{EXISTS} on \texttt{game\_genre}. 100 rows per page. \\
+    2 Upcoming & From \texttt{user\_platform} to \texttt{game\_platform} where \texttt{release\_date > CURDATE()}, \texttt{NOT EXISTS} in the user's \texttt{library\_entry}. With no user: every platform, undated (TBA) last. \\
+    3 Library & \texttt{SELECT} the user's \texttt{library\_entry} rows, \texttt{INSERT} a new one, \texttt{UPDATE} status and hours with an optimistic check. \\
+    4 Top rated & Join \texttt{game\_genre} and \texttt{review}, \texttt{AVG(score)} per game, ignoring \texttt{NULL} scores. Ties broken by rating count, title, id. \texttt{LIMIT 10}. \\
+    5 Reviews & \texttt{SELECT} a game's reviews newest first. One \texttt{INSERT \ldots{} ON DUPLICATE KEY UPDATE} writes or edits, since the key is \texttt{(user\_id, game\_id)}. \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.6em}
+  Full SQL for each feature is in the appendix.
+\end{frame}
+
+\begin{frame}{Performance on production data}
+  \begin{columns}[T]
+    \begin{column}{0.40\textwidth}
+      \footnotesize
+      Median of 5 runs after a warm-up (ms)
+
+      \vspace{0.3em}
+      \begin{tabular}{@{}lr@{}}
+        \toprule
+        Query & ms \\
+        \midrule
+        F1 title search & 33.3 \\
+        F1 platform + genre & 23.1 \\
+        F2 one user's upcoming & 18.2 \\
+        F2 all platforms & 55.4 \\
+        F3 read library & 0.15 \\
+        F3 add / update entry & 0.07 / 0.09 \\
+        F4 top 10 Shooter & 23.8 \\
+        F5 read / write & 0.27 / 0.08 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \footnotesize
+      Two indexes from the measurements
+
+      \vspace{0.3em}
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Index & Before & After \\
+        \midrule
+        \texttt{game\_platform}\\\quad\texttt{(platform\_id, release\_date)} & 59.1 & \alert{18.2} \\
+        \texttt{review(game\_id, score)} & 31.2 & \alert{23.8} \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.6em}
+      Both are covering: the query reads only the index.
+      Four extra indexes on \texttt{review} slowed a 58,389-row copy from 624 to 1,059 ms.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Concurrency: the lost update and the fix}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \footnotesize
+      \textbf{Problem.} Two devices load an entry at 14.4 h. One saves 16.4, the other 17.4. The second overwrites the first, so 2 hours are lost.
+
+      \vspace{0.5em}
+      \textbf{Fix.} The save only applies if the row still has the values the page loaded:
+\begin{lstlisting}
+UPDATE library_entry
+SET status = %s, hours_played = %s
+WHERE user_id = %s AND game_id = %s
+  AND status = %s         -- loaded
+  AND hours_played = %s;  -- loaded
+\end{lstlisting}
+      0 rows matched means a conflict: the API returns 409 and the page reloads.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \footnotesize
+      \textbf{Measured} (median of 21 runs, correct answer 19.4)
+
+      \vspace{0.3em}
+      \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        & A (ms) & B (ms) & Final \\
+        \midrule
+        No fix (autocommit) & 5.1 & 5.1 & 17.4 \\
+        No fix, A holds 200 ms & 6.7 & 210.7 & 17.4 \\
+        Optimistic check & 5.4 & 6.2 & \alert{19.4} \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.6em}
+      16 clients on one row: no fix loses 150 of 160 hours. The check loses none and costs retries.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- D4
+\section{Contributions}
+
+\begin{frame}{Who did what}
+  \footnotesize
+  \begin{tabular}{@{}lp{0.72\textwidth}@{}}
+    \toprule
+    Member & Work \\
+    \midrule
+    William Ghazal & Schema; Features 2 and 4 in the app; search paging and game picker; R11 lost-update fix and timing \\
+    Arham Hussain & Feature queries and expected outputs (R6--R9); AI-use section; assembled and submitted the report \\
+    Zaid Abdulameer & IGDB and Steam data pipeline; sample and production datasets; Feature 5; performance and indexes; frontend rebuild \\
+    Osaru Osagie & Reconciled the report with the schema and app; application description, schema design, design decisions \\
+    Shiva Arya & Schema design; production build script and production test queries; backend SQL bug fixes \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ---------------------------------------------------------------- D5
+\section{Summary}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item A game tracker on 117,660 real games and 25,000 synthetic users
+    \item Five features, each backed by SQL we wrote and timed on production data
+    \item Every feature query runs in under 35 ms, except the all-platforms Upcoming view (55 ms). Two covering indexes cut a user's upcoming releases by 3x and Feature 4 by a quarter
+    \item Found a lost update on library entries and fixed it with an optimistic check: no hours lost at any concurrency we tested
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[standout]
+  Questions?
+\end{frame}
+
+% ---------------------------------------------------------------- Appendix
+\appendix
+\metroset{progressbar=none, numbering=none, sectionpage=simple}
+\section{Appendix: SQL}
+
+\begin{frame}[fragile]{Feature 1: search}
+\begin{lstlisting}
+SELECT g.game_id, g.title, p.name AS platform, gp.release_date
+FROM game g
+  JOIN game_platform gp ON g.game_id = gp.game_id
+  JOIN platform p ON gp.platform_id = p.platform_id
+WHERE g.title LIKE CONCAT('%', :q, '%')
+  AND (:platform IS NULL OR p.platform_id = :platform)
+  AND (:genre IS NULL OR EXISTS (SELECT * FROM game_genre gg
+                                 WHERE gg.game_id = g.game_id AND gg.genre_id = :genre))
+ORDER BY g.title, g.game_id, gp.release_date, platform
+LIMIT 101 OFFSET :offset;   -- one extra row tells us whether a next page exists
+\end{lstlisting}
+  \footnotesize
+  \texttt{EXISTS} on genre, not a join, so a game in several genres is not repeated.
+\end{frame}
+
+\begin{frame}[fragile]{Feature 2: upcoming releases for a user}
+\begin{lstlisting}
+SELECT g.game_id, g.title, p.name AS platform, gp.release_date
+FROM user_platform up
+  JOIN platform p ON up.platform_id = p.platform_id
+  JOIN game_platform gp ON p.platform_id = gp.platform_id
+  JOIN game g ON gp.game_id = g.game_id
+WHERE up.user_id = :user
+  AND gp.release_date > CURDATE()
+  AND NOT EXISTS (SELECT * FROM library_entry le
+                  WHERE le.user_id = up.user_id AND le.game_id = g.game_id)
+ORDER BY gp.release_date, g.title, g.game_id, platform
+LIMIT 101 OFFSET :offset;
+\end{lstlisting}
+  \footnotesize
+  \texttt{idx\_gp\_platform\_date} answers the platform and date filter from the index.
+  The all-platforms view sorts undated releases last with \texttt{ORDER BY release\_date IS NULL}.
+\end{frame}
+
+\begin{frame}[fragile]{Feature 3: library}
+\begin{lstlisting}
+SELECT g.game_id, g.title, le.status, le.hours_played, le.added_at
+FROM library_entry le JOIN game g ON g.game_id = le.game_id
+WHERE le.user_id = :user
+ORDER BY le.added_at DESC;
+
+INSERT INTO library_entry (user_id, game_id, status, hours_played)
+VALUES (:user, :game, :status, :hours);     -- duplicate key -> 409
+
+UPDATE library_entry
+SET status = :status, hours_played = :hours
+WHERE user_id = :user AND game_id = :game
+  AND status = :loaded_status AND hours_played = :loaded_hours;  -- 0 rows -> 409
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Feature 4: top rated in a genre}
+\begin{lstlisting}
+SELECT g.game_id, g.title, ROUND(AVG(r.score), 2) AS average_rating,
+       COUNT(r.score) AS rating_count
+FROM game g
+  JOIN game_genre gg ON g.game_id = gg.game_id
+  JOIN review r ON g.game_id = r.game_id
+WHERE gg.genre_id = :genre AND r.score IS NOT NULL
+GROUP BY g.game_id, g.title
+ORDER BY average_rating DESC, rating_count DESC, g.title, g.game_id
+LIMIT 10;
+\end{lstlisting}
+  \footnotesize
+  Text-only reviews have \texttt{score IS NULL} and are not counted as ratings.
+  The tiebreakers make the top 10 deterministic.
+\end{frame}
+
+\begin{frame}[fragile]{Feature 5: reviews}
+\begin{lstlisting}
+SELECT r.user_id, u.username, r.score, r.body, r.created_at
+FROM review r JOIN app_user u ON r.user_id = u.user_id
+WHERE r.game_id = :game
+ORDER BY r.created_at DESC, u.username;
+
+INSERT INTO review (user_id, game_id, score, body, created_at)
+VALUES (:user, :game, :score, :body, NOW()) AS new
+ON DUPLICATE KEY UPDATE score = new.score, body = new.body,
+                        created_at = new.created_at;
+\end{lstlisting}
+  \footnotesize
+  The key \texttt{(user\_id, game\_id)} allows one review per user per game, so a second save edits it.
+  \texttt{CHECK (score IS NOT NULL OR body IS NOT NULL)} rejects an empty review.
+\end{frame}
+
+\section{Appendix: backup screenshots}
+
+\begin{frame}{Feature 1: search}
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{feature1-search.png}
+\end{frame}
+
+\begin{frame}{Feature 2: upcoming for one user}
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{feature2-upcoming-user.png}
+\end{frame}
+
+\begin{frame}{Feature 3: library after an update}
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{feature3-library-update.png}
+\end{frame}
+
+\begin{frame}{Feature 4: top rated}
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{feature4-top-rated.png}
+\end{frame}
+
+\begin{frame}{Feature 5: a new review}
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{feature5-reviews-new.png}
+\end{frame}
+
+\begin{frame}{Concurrency: the 409 conflict message}
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{hours-conflict-409.png}
+\end{frame}
+
+\end{document}
