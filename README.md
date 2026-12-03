@@ -29,11 +29,11 @@ MySQL + FastAPI (raw SQL via `pymysql`) + React (Vite).
 - `frontend/`: React application
 - `docs/feature-tests.md`, `docs/screenshots/`: test steps and screenshots for Features 1-5 on the production database
 - `docs/concurrency/`: R11, the lost update on library entries
-- `docs/report/r14-adversarial.md`: R14 write-up for the final report
-- `docs/d7-study-guide.md`: D7 study guide for the individual question period
   - `anomaly.md`: the anomaly in two `mysql` sessions (R11a)
   - `fix.md`, `screenshots/`: the optimistic check, the rerun and the browser test (R11b)
   - `timing.md`, `timing.out`: session timings and many clients on one row (R11c)
+- `docs/report/r14-adversarial.md`: R14 write-up for the final report
+- `docs/d7-study-guide.md`: D7 study guide for the individual question period
 
 ## Create and load the sample database
 

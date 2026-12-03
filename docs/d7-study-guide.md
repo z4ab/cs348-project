@@ -52,7 +52,7 @@ We return the game ID, title, platform name and release date. Each page contains
 
 - We join `game`, `game_platform` and `platform` because a game can be released on different platforms at different times.
 - We want one row for each game and platform combination.
-- We use `EXISTS` for genre filtering instead of directly joining `game_genre`. This allows us to check whether a game belongs to a genre without adding extra rows.
+- We use `EXISTS` for genre filtering instead of directly joining `game_genre`. The genre filter is optional, and when no genre is chosen a join would match every genre of the game and repeat each row. `EXISTS` checks membership without adding extra rows.
 - We use `ORDER BY`, `LIMIT` and `OFFSET` to make pagination consistent.
 - We fetch 101 rows instead of 100 so we can determine whether there is another page.
 
@@ -136,7 +136,8 @@ We also added an optimistic concurrency check to prevent users from accidentally
 
 - `library_entry`: stores and updates the user's library information.
 - `game`: gets the game title and identifies the game.
-- `app_user`: identifies the user and maintains referential integrity.
+
+`app_user` is not read by these queries. `library_entry.user_id` references it as a foreign key.
 
 ### Where to find the code
 
@@ -231,12 +232,12 @@ We also validate the input in the backend so we can return a 400 error for inval
 
 Imagine a user has the same library open on two different devices.
 
-Both devices initially load 10 hours played.
+Both devices initially load 14.4 hours played.
 
-- Device A adds 5 hours and saves 15.
-- Device B adds 2 hours based on the original 10 hours and saves 12.
+- Device A adds 2 hours and saves 16.4.
+- Device B adds 3 hours based on the original 14.4 hours and saves 17.4.
 
-Without our concurrency fix, the database ends up storing 12 hours instead of 17 hours if both additions were intended.
+Without our concurrency fix, the database ends up storing 17.4 hours instead of 19.4 hours if both additions were intended.
 
 Device B overwrote the changes made by Device A because it was working with an older value.
 
@@ -350,7 +351,7 @@ CHECK (
 
 **Why do we use EXISTS instead of joining game_genre?**
 
-Because a game can belong to multiple genres. An unnecessary join could return multiple copies of the same game and platform combination. EXISTS only checks whether a matching genre exists.
+Because the genre filter is optional. When no genre is chosen, a join to `game_genre` has no genre condition, so a game in two genres appears twice for each platform. With one genre chosen, a join would not duplicate rows because `(game_id, genre_id)` is the primary key. EXISTS only checks whether a matching genre exists, so it is correct in both cases.
 
 **Why is release_date stored in game_platform instead of game?**
 
@@ -405,6 +406,8 @@ Because users should be able to review a game without having to add it to their 
 **What does a 409 error mean when saving a library entry?**
 
 It means the entry still exists, but its status or hours played no longer match the values the frontend originally loaded.
+
+When adding a game (`POST /api/users/{id}/library`), 409 instead means the game is already in this library.
 
 **What is an optimistic concurrency check?**
 

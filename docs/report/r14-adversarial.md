@@ -86,7 +86,7 @@ This also affects the ranking. Both games now have the same average rating and r
 
 ### Final query
 
-For this feature, we want to return one row for each game and platform combination. The app also supports optional platform and genre filters and pagination; this test uses a title-only search so we can isolate the join-multiplicity bug.
+For this feature, we want to return one row for each game and platform combination. The app's query (`backend/main.py`) also has optional platform and genre filters and `LIMIT/OFFSET` paging. This test shows it with both filters unset, which is the case where the join bug appears.
 
 ```sql
 SELECT g.game_id, g.title, p.name AS platform, gp.release_date
@@ -111,7 +111,7 @@ WHERE g.title LIKE '%Echo%'
 ORDER BY g.title, g.game_id, gp.release_date, platform;
 ```
 
-This mistake could occur when adding support for genre filtering without considering how the additional join affects the number of rows returned.
+This mistake could occur when the optional genre filter is written as a join instead of `EXISTS`. When no genre is chosen, the join has no genre condition, so it matches every genre the game belongs to.
 
 ### Test instance (9 rows)
 
@@ -147,4 +147,4 @@ The additional join causes each platform to match with both genres associated wi
 
 Since Echo Drift has two platforms and two genres, the query returns 2 × 2 = 4 rows instead of 2. The genre is not included in the SELECT statement, so each platform appears twice in the output.
 
-Since we are only searching by title in this example, joining the genre table is unnecessary. Removing this join allows us to return one row per game and platform as intended.
+A join restricted to one chosen genre would not duplicate rows, because `(game_id, genre_id)` is the primary key of `game_genre`. Since the genre filter is optional, the app uses `EXISTS`, which checks genre membership without changing the number of rows.
